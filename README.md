@@ -1,115 +1,68 @@
-# Reels
+# Sameer Kashmiri Tour and Travels
 
-Contains the **Asif Electricals** website and promo reels, plus the **Khan Restaurant** website.
+A premium, responsive Kashmir travel website with a Supabase-backed owner dashboard at `/admin`. The public website and admin panel share one database; published content refreshes live through Supabase Realtime. The project is a React + TypeScript + Vite application.
 
-## 🌐 Websites
-
-| Site | Path | Live |
-|---|---|---|
-| Asif Electricals | `index.html` | https://frknfrq1234.github.io/Reels/ |
-| **Khan Restaurant** (new) | `pizza/index.html` | https://frknfrq1234.github.io/Reels/pizza/ |
-
----
-
-## 🍕 Khan Restaurant
-
-Wood-fired pizzeria + Kashmiri wazwan kitchen, Soura, Srinagar.
-
-- **Phone / WhatsApp:** 📞 **+91 91499 65400**
-- **Cart:** add items from the menu, quantities persist in `localStorage`
-- **Checkout:** the cart builds an itemised order message and opens **WhatsApp** (`wa.me/919149965400`) in a new tab — no online payment
-- **Menu:** corn & mushroom pizza, chicken burst pizza, margherita, paneer tikka, wazwan special, plus **Kashmiri wazwan** (trami, rogan josh, rista, gushtaba, tabak maaz, seekh kabab, nadru monje, dum aloo) and sides/drinks (kahwa, phirni, garlic bread)
-- **Wazwan is highlighted** in its own dark copper-toned band with a "Kashmir's pride" ribbon, and has its own ★ filter tab in the menu
-
-### Look at it
-
-![Khan Restaurant home page](pizza/screenshots/home-desktop.png)
-
-More views in `pizza/screenshots/`:
-
-| File | View |
-|---|---|
-| `home-desktop.png` | Hero + header |
-| `menu-desktop.png` | Full menu grid (23 dishes) |
-| `wazwan-desktop.png` | Highlighted Kashmiri wazwan band |
-| `cart-desktop.png` | Cart drawer, delivery form, WhatsApp checkout |
-| `home-mobile.png` | Phone hero |
-| `cart-mobile.png` | Phone cart |
-| `admin-dashboard.png` | Admin dashboard (desktop) |
-| `admin-orders.png` | Admin order log |
-| `admin-menu.png` | Admin menu & price editor |
-| `admin-mobile.png` | Admin dashboard on a phone |
-
-### Admin panel → `pizza/admin.html`
-
-Open **https://frknfrq1234.github.io/Reels/pizza/admin.html** (there is also a small
-“Admin” link in the site footer). Default passcode **`pizza123`** — change it under
-*Settings → Security*.
-
-| View | What you can do |
-|---|---|
-| **Dashboard** | Today's orders / sales / items / average order, a 7-day sales chart, best-selling dishes, the latest orders with one-click status changes |
-| **Orders** | Full order log, filter by New / Preparing / Done, mark status, message the customer on WhatsApp, delete, log a phone order by hand, or **paste a WhatsApp order** and have it parsed into items, totals and address |
-| **Menu & prices** | Edit a dish name, description or price, flip **Sold out** (the public site then hides the Add button), add a new dish, delete, reset to the original menu |
-| **Settings** | WhatsApp number, opening/closing time, delivery fee, free-delivery threshold, passcode, backup export/import |
-
-**Publishing.** A saved change shows instantly in the browser you edited from. To
-put it in front of every customer, connect the panel to GitHub once: *Settings →
-Publish to every customer* → paste a **fine-grained token** for the `Reels`
-repository with **Contents: read and write** (create one at
-`github.com/settings/tokens?type=beta`). After that, **every save publishes
-`menu.json` straight to the repo** and GitHub Pages serves it to everyone in about
-a minute — phone number, hours, prices and sold-out dishes included. There is a
-**Publish automatically after every save** switch and a manual **Publish to live
-site** button; **Disconnect** forgets the token. The token lives only in that
-browser, so use the same browser for editing (or connect again elsewhere), and
-revoke it on GitHub if a device is lost. Publishing by hand — download `menu.json`
-and upload it to `github.com/frknfrq1234/Reels/upload/main/pizza` — still works
-without a token.
-
-Orders are different: they are local to the browser, and customer orders arrive in
-your WhatsApp inbox, which is the real record.
-
-Ten sample orders are pre-loaded so the dashboard is not empty; remove them with
-**Clear sample data** on the dashboard.
-
-### Files
-
-| File | Purpose |
-|---|---|
-| `pizza/index.html` | The whole site — CSS + JS inline, no build step |
-| `pizza/admin.html` | Admin panel — orders, menu/prices, settings, publishing |
-| `pizza/menu.json` | The live menu + restaurant settings the site reads on load |
-| `pizza/assets/*.jpg` | 15 food photographs (dishes, trami, hero, kitchen) |
-| `pizza/screenshots/` | Desktop, mobile and admin screenshots |
-
-Note: 10 dishes (some wazwan, all sides/drinks) still use line-art tiles instead of
-photography — the rest of the menu is photographed.
-
-### Local preview
+## Run locally
 
 ```bash
-python3 -m http.server 8000 --directory pizza --bind 0.0.0.0
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000
+The public website works in preview mode without Supabase, using clearly sample/fallback destination and tour content. To enable secure admin login, durable customer enquiries, uploads and live content publishing, configure Supabase as below.
 
----
+## Supabase setup (required for live backend)
 
-## ⚡ Asif Electricals
+1. Create a Supabase project.
+2. Copy `.env.example` to `.env` and fill in the project URL and **public anon/publishable key**. Never put the `service_role` secret in Vite/client code.
+3. Run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL editor. This creates the database tables, secure RLS policies, media bucket, initial business details and listed opening hours.
+4. In Supabase Authentication, create the business administrator account. Copy its auth user UUID and add it to the allowlist from SQL Editor:
 
-Single-page site with a glacier-glass design featuring:
+   ```sql
+   insert into public.admin_users(user_id) values ('AUTH_USER_UUID');
+   ```
 
-- **Appliance sales & repair** — "every appliance available for repair and for sale"
-- **Generator services** — good service & extra benefits
-- **Contact:** 📞 **8492040309**
+5. Restart the Vite server and open `/admin`.
 
-### Files
+No admin account or password is pre-seeded in the app. Only Auth users explicitly added to `admin_users` can manage website content. RLS limits public reads to published records and permits public enquiry inserts only as `pending`; enquiry reads and all content writes require an authorized authenticated admin.
 
-| File | Purpose |
-|---|---|
-| `index.html` | The website (glacier-glass UI, responsive) |
-| `admin.html` | Admin panel |
-| `assets/` | AI-generated images (generator, appliances, background) |
-| `ai-prompts.md` | 12 AI image prompts in the same style |
-| `reel_*.mp4` | Promo reels |
+## Admin capabilities
+
+- Secure Supabase Auth sign-in; admin-only policies enforced by RLS.
+- Dashboard counts for total, pending and confirmed enquiries, and packages.
+- Add, edit, delete and publish/draft tour packages, destinations, vehicles, gallery items, testimonials and homepage banners.
+- Manage business/contact/SEO settings and weekly opening hours.
+- Upload photos to Supabase Storage or save a public image URL.
+- View enquiries, update pending/contacted/confirmed status, contact the customer's phone via WhatsApp, or delete the enquiry.
+- Content changes are saved to Supabase and immediately trigger public-site refreshes. Realtime subscriptions also keep public pages and dashboard views fresh.
+
+## Content accuracy
+
+- Tour pricing is request-only until the business confirms actual prices. Sample/fallback content is not a quote.
+- Vehicle availability, seating and details are not assumed; the owner can publish confirmed details in Admin.
+- No owner biography, registration number, hotel partnership, customer review or rating is fabricated. Google and Magicpin review totals are not shown as Google review data.
+- Google Maps is linked for directions and the contact page embeds an address search; the site does not claim Google Business Profile synchronisation.
+- Booking form submissions are enquiries, not confirmed reservations. The owner confirms arrangements directly.
+- Owner should verify business hours and contact details before launch.
+
+## Main files
+
+- `src/site.tsx` — public pages, booking form, Supabase admin panel.
+- `src/data.ts` — shared database client, default preview content and data helpers.
+- `src/style.css` — responsive visual system and layouts.
+- `supabase/schema.sql` — database, RLS, media bucket and initial business settings.
+- `.env.example` — Supabase client configuration template.
+- `robots.txt`, `sitemap.xml` — crawler guidance (update the sitemap origin when deployment URL changes).
+
+## Build and preview
+
+```bash
+npm run build
+npm run preview -- --host 0.0.0.0
+```
+
+`/admin` is a client-side route and works with the Vite dev/preview servers. The production build emits a `404.html` SPA fallback for static hosting such as GitHub Pages; use a root deployment or update sitemap URLs if the deployment location changes.
+
+## Other repository content
+
+`pizza/` remains the separate Khan Restaurant site and its existing static admin implementation. The legacy root Asif Electricals site files and promotional reel media are retained as repository assets; the root `index.html` now serves this travel website.
