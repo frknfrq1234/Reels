@@ -1,0 +1,236 @@
+{
+  "updated": "2026-12-20",
+  "settings": {
+    "phone": "919797949420",
+    "deliveryFee": 40,
+    "freeOver": 499,
+    "openFrom": 11,
+    "openTo": 23
+  },
+  "items": [
+    {
+      "id": "margherita",
+      "name": "Margherita Classica",
+      "cat": "pizza",
+      "diet": "veg",
+      "price": 199,
+      "img": "assets/margherita.jpg",
+      "badge": "Classic",
+      "desc": "San Marzano tomato, fior di latte, basil — the one that starts it all. 8\"."
+    },
+    {
+      "id": "corn",
+      "name": "Corn & Mushroom Pizza",
+      "cat": "pizza",
+      "diet": "veg",
+      "price": 279,
+      "img": "assets/pizza-corn.jpg",
+      "badge": "Bestseller",
+      "desc": "Sweet corn, sautéed mushrooms, mozzarella, oregano. 8\"."
+    },
+    {
+      "id": "mushroom",
+      "name": "Wild Mushroom & Truffle",
+      "cat": "pizza",
+      "diet": "veg",
+      "price": 329,
+      "img": "assets/mushroom.jpg",
+      "badge": "Chef's pick",
+      "desc": "Button & oyster mushrooms, truffle oil, parmesan, rocket. 8\"."
+    },
+    {
+      "id": "chicken-burst",
+      "name": "Chicken Burst Pizza",
+      "cat": "pizza",
+      "diet": "nonveg",
+      "price": 399,
+      "img": "assets/pizza-chicken.jpg",
+      "badge": "Bestseller",
+      "desc": "Cheese-burst crust, tandoori chicken, red onion, capsicum, mint drizzle. 8\"."
+    },
+    {
+      "id": "paneer-tikka",
+      "name": "Paneer Tikka Pizza",
+      "cat": "pizza",
+      "diet": "veg",
+      "price": 349,
+      "img": "assets/paneer-tikka.jpg",
+      "desc": "Smoked paneer, tikka masala, onion, coriander, mint mayo. 8\"."
+    },
+    {
+      "id": "wazwan-pizza",
+      "name": "Wazwan Special Pizza",
+      "cat": "pizza",
+      "diet": "nonveg",
+      "price": 469,
+      "img": "assets/wazwan-pizza.jpg",
+      "badge": "House signature",
+      "desc": "Slow-cooked rogan josh shreds, saffron onion, mint chutney, Kashmiri chilli oil. 10\"."
+    },
+    {
+      "id": "peri-veg",
+      "name": "Peri Peri Veg Supreme",
+      "cat": "pizza",
+      "diet": "veg",
+      "price": 369,
+      "img": "assets/peri-veg.jpg",
+      "desc": "Peppers, olives, corn, jalapeño, peri peri dust. 8\"."
+    },
+    {
+      "id": "chicken-tikka",
+      "name": "Chicken Tikka Pizza",
+      "cat": "pizza",
+      "diet": "nonveg",
+      "price": 379,
+      "img": "assets/chicken-tikka.jpg",
+      "desc": "Char-grilled tikka, onion, capsicum, mozzarella, mint. 8\"."
+    },
+    {
+      "id": "trami",
+      "name": "Wazwan Trami (for two)",
+      "cat": "wazwan",
+      "diet": "nonveg",
+      "price": 1299,
+      "img": "assets/wazwan.jpg",
+      "badge": "Kashmir's pride",
+      "desc": "Rice, rogan josh, rista, gushtaba, tabak maaz, seekh kabab & nadru monje on one copper trami."
+    },
+    {
+      "id": "rogan-josh",
+      "name": "Rogan Josh",
+      "cat": "wazwan",
+      "diet": "nonveg",
+      "price": 449,
+      "img": "assets/rogan-josh.jpg",
+      "desc": "Lamb slow-cooked with Kashmiri chilli, fennel and dry ginger. Deep, red, unhurried."
+    },
+    {
+      "id": "rista",
+      "name": "Rista",
+      "cat": "wazwan",
+      "diet": "nonveg",
+      "price": 399,
+      "img": "assets/rista.jpg",
+      "desc": "Hand-pounded mutton meatballs simmered in a saffron-tinted red gravy."
+    },
+    {
+      "id": "gushtaba",
+      "name": "Gushtaba",
+      "cat": "wazwan",
+      "diet": "nonveg",
+      "price": 429,
+      "img": "assets/gushtaba.jpg",
+      "desc": "The finale of a wazwan — pounded mutton in a mild yogurt and cardamom gravy."
+    },
+    {
+      "id": "tabak-maaz",
+      "name": "Tabak Maaz",
+      "cat": "wazwan",
+      "diet": "nonveg",
+      "price": 399,
+      "img": "assets/tabak-maaz.jpg",
+      "desc": "Twice-cooked lamb ribs, crisp outside, melting inside. With a pinch of Kashmiri salt."
+    },
+    {
+      "id": "seekh-kabab",
+      "name": "Seekh Kabab",
+      "cat": "wazwan",
+      "diet": "nonveg",
+      "price": 299,
+      "icon": "pot",
+      "tone": "tone-c",
+      "desc": "Charcoal-grilled minced lamb, garlic, green chilli. Smoky, never dry."
+    },
+    {
+      "id": "yakhni",
+      "name": "Mutton Yakhni",
+      "cat": "wazwan",
+      "diet": "nonveg",
+      "price": 429,
+      "icon": "pot",
+      "tone": "tone-e",
+      "desc": "Yogurt, fennel and cardamom — the gentlest dish on the wazwan table."
+    },
+    {
+      "id": "nadru-monje",
+      "name": "Nadru Monje",
+      "cat": "wazwan",
+      "diet": "veg",
+      "price": 249,
+      "icon": "leaf",
+      "tone": "tone-b",
+      "desc": "Lotus-stem fritters, Kashmiri-style — crisp, lightly spiced, addictive."
+    },
+    {
+      "id": "dum-aloo",
+      "name": "Kashmiri Dum Aloo",
+      "cat": "wazwan",
+      "diet": "veg",
+      "price": 229,
+      "icon": "pot",
+      "tone": "tone-a",
+      "desc": "Baby potatoes in a fennel-yogurt gravy, finished with dried mint."
+    },
+    {
+      "id": "garlic-bread",
+      "name": "Garlic Bread",
+      "cat": "sides",
+      "diet": "veg",
+      "price": 139,
+      "icon": "bread",
+      "tone": "tone-e",
+      "desc": "Wood-fired, butter-garlic, parsley, a little parmesan."
+    },
+    {
+      "id": "peri-fries",
+      "name": "Peri Peri Fries",
+      "cat": "sides",
+      "diet": "veg",
+      "price": 149,
+      "icon": "fries",
+      "tone": "tone-a",
+      "desc": "Crisp fries, peri peri dust, garlic aioli on the side."
+    },
+    {
+      "id": "cheesy-dip",
+      "name": "Cheesy Dip",
+      "cat": "sides",
+      "diet": "veg",
+      "price": 59,
+      "icon": "dip",
+      "tone": "tone-e",
+      "desc": "Warm cheese sauce — for crusts, fries and everything else."
+    },
+    {
+      "id": "kahwa",
+      "name": "Saffron Kahwa",
+      "cat": "sides",
+      "diet": "veg",
+      "price": 99,
+      "icon": "cup",
+      "tone": "tone-d",
+      "badge": "Kashmiri",
+      "desc": "Green tea with saffron, almond and cinnamon. Served in a samovar."
+    },
+    {
+      "id": "phirni",
+      "name": "Kashmiri Phirni",
+      "cat": "sides",
+      "diet": "veg",
+      "price": 119,
+      "icon": "dessert",
+      "tone": "tone-e",
+      "desc": "Slow-cooked rice pudding, cardamom, pistachio, rose."
+    },
+    {
+      "id": "coke",
+      "name": "Soft Drink",
+      "cat": "sides",
+      "diet": "veg",
+      "price": 60,
+      "icon": "glass",
+      "tone": "tone-f",
+      "desc": "Chilled cola / lemonade, 300 ml."
+    }
+  ]
+}
