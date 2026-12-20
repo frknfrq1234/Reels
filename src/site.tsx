@@ -6,7 +6,7 @@ type Page='home'|'packages'|'transport'|'destinations'|'about'|'gallery'|'contac
 const navItems: [Page,string][]=[['home','Home'],['packages','Journeys'],['transport','Transport'],['destinations','Discover'],['about','Our story'],['gallery','Gallery'],['contact','Contact']];
 const photos={hero:'https://images.unsplash.com/photo-1566837497312-7be4a2b0b2a3?auto=format&fit=crop&w=2200&q=88',dal:'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1000&q=84',mountain:'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1000&q=84',valley:'https://images.unsplash.com/photo-1597074866923-dc0589150358?auto=format&fit=crop&w=1000&q=84'};
 const whatsappLink=(number:string,msg:string)=>`https://wa.me/${(number||initialSettings.whatsapp).replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`;
-const publicRoot=()=>{let path=location.pathname;for(const suffix of ['admin.html','admin'])if(path.endsWith('/'+suffix)){path=path.slice(0,-suffix.length);break}return path.endsWith('/')?path:`${path}/`};
+const publicRoot=()=>{let path=location.pathname;if(path.length>1&&path.endsWith('/'))path=path.slice(0,-1);for(const suffix of ['admin.html','admin'])if(path.endsWith('/'+suffix)){path=path.slice(0,-suffix.length);break}if(!path||path==='/')return '/';return path.endsWith('/')?path:`${path}/`};
 const mapPage=(p:string):Page=>{const x=p.replace(/^\//,'').toLowerCase().split('/')[0];return (navItems.some(([k])=>k===x)?x:'home') as Page};
 
 export default function App(){
