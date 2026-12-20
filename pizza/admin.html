@@ -231,6 +231,9 @@
   .pdetails summary{cursor:pointer;font-size:.76rem;color:rgba(248,241,229,.68)}
   .pdetails summary:hover{color:var(--cream)}
   .pdetails ol{font-size:.78rem}
+  .psteps{margin:.85rem 0 0;padding-left:1.15rem;color:rgba(248,241,229,.82);font-size:.8rem;line-height:1.65}
+  .psteps li{margin-bottom:.3rem}
+  .psteps b{color:#fff8ec}
   .publish .btn--ghost{background:rgba(248,241,229,.1);border-color:rgba(248,241,229,.25);color:var(--cream)}
   .note{font-size:.78rem;line-height:1.6;color:#6b5a4a;background:rgba(239,169,61,.1);border-left:3px solid var(--saffron);border-radius:0 10px 10px 0;padding:.65rem .85rem;margin-top:.8rem}
 
@@ -510,10 +513,20 @@
           <div id="pubSetup">
             <label class="lb" for="ghToken" style="color:rgba(248,241,229,.75);margin-top:.9rem">GitHub access token</label>
             <input class="field" id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false" />
-            <p class="pnote">Easiest: a <a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=Khan+Restaurant+admin" target="_blank" rel="noopener">classic token</a> with the <b>repo</b> box ticked.<br />
-            Fine-grained instead? On GitHub pick <b>Only select repositories → Reels</b>, then under <b>Repository permissions</b> (not Account permissions) set <b>Contents</b> to <b>Read and write</b>.<br />
-            Paste the code here once — it stays in this browser and you can revoke it on GitHub any time.</p>
-            <div class="actions"><button class="btn btn--primary" id="saveToken">Connect GitHub</button></div>
+            <ol class="psteps">
+              <li>Tap <b>Get a token from GitHub</b> below (opens the simple token page, already set up for this repo).</li>
+              <li>On GitHub scroll to <b>Scopes</b> and tick <b>repo</b> — the top box ticks them all.</li>
+              <li>Bottom of the page: <b>Generate token</b>, then copy the code that starts <code>ghp_</code>.</li>
+              <li>Paste it in the box above and press <b>Connect GitHub</b>.</li>
+            </ol>
+            <div class="actions">
+              <a class="btn btn--ghost" href="https://github.com/settings/tokens/new?scopes=repo&amp;description=Khan+Restaurant+admin" target="_blank" rel="noopener">Get a token from GitHub</a>
+              <button class="btn btn--primary" id="saveToken">Connect GitHub</button>
+            </div>
+            <details class="pdetails">
+              <summary>Prefer a fine-grained token?</summary>
+              <p class="pnote">First choose <b>Only select repositories → Reels</b>. Only then does the <b>Repository permissions</b> list appear — that is where <b>Contents → Read and write</b> lives. The <b>Account permissions</b> sheet (Block another user, Copilot, Email addresses…) is a different list and not needed.</p>
+            </details>
           </div>
 
           <div id="pubReady" hidden>
