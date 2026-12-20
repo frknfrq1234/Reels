@@ -430,5 +430,69 @@
   burger.addEventListener('click', () => links.classList.toggle('open'));
   links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 </script>
+<script>
+  /* Apply admin-edited content (saved via admin.html) — falls back to defaults */
+  (function () {
+    try {
+      var raw = localStorage.getItem('asif_site_content');
+      if (!raw) return;
+      var c = JSON.parse(raw);
+      if (c.phone && /^\d{10}$/.test(c.phone)) {
+        document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+          a.setAttribute('href', 'tel:' + c.phone);
+          if (/\d{10}/.test(a.textContent)) a.textContent = a.textContent.replace(/\d{10}/, c.phone);
+        });
+        var num = document.querySelector('.phone-card .number');
+        if (num) num.textContent = c.phone;
+        var st = document.getElementById('statPhone');
+        if (st) st.textContent = c.phone;
+      }
+      if (c.businessName) {
+        document.querySelectorAll('.brand').forEach(function (b) {
+          var bolt = b.querySelector('.bolt');
+          b.textContent = '';
+          if (bolt) b.appendChild(bolt);
+          b.appendChild(document.createTextNode(' ' + c.businessName));
+        });
+        var foot = document.querySelector('.foot strong');
+        if (foot) foot.textContent = '⚡ ' + c.businessName;
+      }
+      if (c.lead) {
+        var lead = document.querySelector('.lead');
+        if (lead) lead.textContent = c.lead;
+      }
+      if (c.headlinePrefix !== undefined || c.headlineHighlight !== undefined) {
+        var h1 = document.querySelector('h1');
+        if (h1) {
+          h1.textContent = '';
+          h1.appendChild(document.createTextNode((c.headlinePrefix || '') + ' '));
+          var sp = document.createElement('span');
+          sp.className = 'grad';
+          sp.textContent = c.headlineHighlight || '';
+          h1.appendChild(sp);
+        }
+      }
+      if (Array.isArray(c.services)) {
+        document.querySelectorAll('.services .card').forEach(function (card, i) {
+          var s = c.services[i];
+          if (!s) return;
+          var h = card.querySelector('h3'), p = card.querySelector('p');
+          if (h && s.title) h.textContent = s.title;
+          if (p && s.desc) p.textContent = s.desc;
+        });
+      }
+      if (Array.isArray(c.genBenefits)) {
+        document.querySelectorAll('.gen-list li').forEach(function (li, i) {
+          if (c.genBenefits[i]) li.textContent = c.genBenefits[i];
+        });
+      }
+      if (Array.isArray(c.chips)) {
+        document.querySelectorAll('.chip').forEach(function (ch, i) {
+          if (c.chips[i]) ch.textContent = c.chips[i];
+        });
+      }
+    } catch (e) { /* never break the page */ }
+  })();
+</script>
 </body>
 </html>
