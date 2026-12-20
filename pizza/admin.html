@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Admin — Pizza in the Restaurant</title>
+<title>Admin — Khan Restaurant</title>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2315100c'/%3E%3Cpath d='M32 9l3 10 8-6-1 10 10-2-6 8 10 3-10 4 6 8-10-2 1 10-8-6-3 10-3-10-8 6 1-10-10 2 6-8-10-4 10-3-6-8 10 2-1-10 8 6z' fill='%23efa93d'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2315100c'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -292,7 +292,7 @@
     <div class="login-logo" aria-hidden="true">
       <svg viewBox="0 0 64 64"><path d="M32 7l3.2 10.4 8.6-6.2-1.4 10.7 10.6-2.1-6.1 8.5 10.4 3.3-10.4 3.3 6.1 8.5-10.6-2.1 1.4 10.7-8.6-6.2L32 57l-3.2-10.4-8.6 6.2 1.4-10.7-10.6 2.1 6.1-8.5L7 32l10.4-3.3-6.1-8.5 10.6 2.1-1.4-10.7 8.6 6.2z"/><circle cx="32" cy="32" r="5.4" fill="#15100c"/></svg>
     </div>
-    <h1>Pizza in the Restaurant <span class="tag">ADMIN</span></h1>
+    <h1>Khan Restaurant <span class="tag">ADMIN</span></h1>
     <p class="sub">Sign in to manage orders, the menu and the website</p>
     <label class="lb" for="passInput" style="text-align:left">Passcode</label>
     <input class="field" id="passInput" type="password" placeholder="Enter passcode" autocomplete="current-password" />
@@ -310,7 +310,7 @@
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 64 64"><path d="M32 7l3.2 10.4 8.6-6.2-1.4 10.7 10.6-2.1-6.1 8.5 10.4 3.3-10.4 3.3 6.1 8.5-10.6-2.1 1.4 10.7-8.6-6.2L32 57l-3.2-10.4-8.6 6.2 1.4-10.7-10.6 2.1 6.1-8.5L7 32l10.4-3.3-6.1-8.5 10.6 2.1-1.4-10.7 8.6 6.2z"/></svg>
       </span>
-      <span><b>Pizza in the Restaurant</b><small>Restaurant admin</small></span>
+      <span><b>Khan Restaurant</b><small>Restaurant admin</small></span>
     </div>
 
     <nav aria-label="Sections">
@@ -335,7 +335,7 @@
     <div class="spacer"></div>
     <div class="foot">
       <a href="index.html" target="_blank" rel="noopener">View live site ↗</a>
-      <a href="https://wa.me/919797949420" target="_blank" rel="noopener">WhatsApp business</a>
+      <a href="https://wa.me/919149965400" target="_blank" rel="noopener">WhatsApp business</a>
       <button id="logoutBtn">Sign out</button>
     </div>
   </aside>
@@ -442,7 +442,7 @@
           <div class="card-head"><h3>Restaurant</h3></div>
           <div class="field-wrap">
             <label class="lb" for="sPhone">WhatsApp number (with country code, digits only)</label>
-            <input class="field" id="sPhone" inputmode="numeric" placeholder="919797949420" />
+            <input class="field" id="sPhone" inputmode="numeric" placeholder="919149965400" />
             <p class="hint" id="phonePretty"></p>
           </div>
           <div class="row2">
@@ -556,7 +556,7 @@
     </div>
     <div class="modal-body">
       <p class="hint">Copy the order message your customer sent and paste it below. We read the dishes, quantities, total, name and phone.</p>
-      <textarea class="field" id="importText" style="margin-top:.7rem;min-height:160px" placeholder="🍕 NEW ORDER — Pizza in the Restaurant&#10;1. Corn &amp; Mushroom Pizza × 1 — ₹279&#10;…"></textarea>
+      <textarea class="field" id="importText" style="margin-top:.7rem;min-height:160px" placeholder="🍕 NEW ORDER — Khan Restaurant&#10;1. Corn &amp; Mushroom Pizza × 1 — ₹279&#10;…"></textarea>
       <div class="err" id="importErr"></div>
     </div>
     <div class="modal-foot">
@@ -671,7 +671,7 @@
   var seed = null;
 
   function defaultSettings() {
-    return { phone: '919797949420', deliveryFee: 40, freeOver: 499, openFrom: 11, openTo: 23 };
+    return { phone: '919149965400', deliveryFee: 40, freeOver: 499, openFrom: 11, openTo: 23 };
   }
 
   function loadLocal() {
@@ -714,15 +714,15 @@
     var catalog = state.data.items;
     function pick(id) { return catalog.filter(function (i) { return i.id === id; })[0]; }
     var defs = [
-      { d: 0, h: 13, name: 'Aariz Malik', phone: '9876543210', type: 'delivery', addr: 'House 12, Channi Himmat', items: [['trami', 1], ['kahwa', 2]], status: 'new' },
-      { d: 0, h: 12, name: 'Sana Bhat', phone: '9812345678', type: 'delivery', addr: 'Flat 4B, Trikuta Nagar', items: [['chicken-burst', 1], ['garlic-bread', 1], ['coke', 2]], status: 'preparing' },
+      { d: 0, h: 13, name: 'Aariz Malik', phone: '9876543210', type: 'delivery', addr: 'House 12, Soura', items: [['trami', 1], ['kahwa', 2]], status: 'new' },
+      { d: 0, h: 12, name: 'Sana Bhat', phone: '9812345678', type: 'delivery', addr: 'Flat 4B, Lal Bazar', items: [['chicken-burst', 1], ['garlic-bread', 1], ['coke', 2]], status: 'preparing' },
       { d: 0, h: 11, name: 'Rohit Sharma', phone: '9797000112', type: 'pickup', addr: '', items: [['margherita', 2]], status: 'done' },
-      { d: 1, h: 20, name: 'Ifra Qureshi', phone: '9906655443', type: 'delivery', addr: 'Gandhi Nagar, near park', items: [['rogan-josh', 1], ['rista', 1], ['phirni', 2]], status: 'done' },
-      { d: 1, h: 19, name: 'Vikram Singh', phone: '9419123456', type: 'delivery', addr: 'Bahu Plaza, Jammu', items: [['wazwan-pizza', 1], ['peri-fries', 1]], status: 'done' },
+      { d: 1, h: 20, name: 'Ifra Qureshi', phone: '9906655443', type: 'delivery', addr: 'Bemina, near park', items: [['rogan-josh', 1], ['rista', 1], ['phirni', 2]], status: 'done' },
+      { d: 1, h: 19, name: 'Vikram Singh', phone: '9419123456', type: 'delivery', addr: 'Rajbagh, Srinagar', items: [['wazwan-pizza', 1], ['peri-fries', 1]], status: 'done' },
       { d: 2, h: 14, name: 'Mehak Gupta', phone: '9087654321', type: 'pickup', addr: '', items: [['corn', 1], ['cheesy-dip', 1]], status: 'done' },
-      { d: 3, h: 21, name: 'Adil Wani', phone: '9682123456', type: 'delivery', addr: 'Talab Tillo, Jammu', items: [['trami', 1], ['seekh-kabab', 1]], status: 'done' },
-      { d: 4, h: 18, name: 'Priya Koul', phone: '9798123456', type: 'delivery', addr: 'Roop Nagar, Jammu', items: [['paneer-tikka', 1], ['garlic-bread', 1]], status: 'done' },
-      { d: 5, h: 20, name: 'Sameer Ahmed', phone: '9906123456', type: 'delivery', addr: 'Channi Himmat, Sector 1', items: [['chicken-tikka', 2], ['coke', 2]], status: 'done' },
+      { d: 3, h: 21, name: 'Adil Wani', phone: '9682123456', type: 'delivery', addr: 'Hyderpora, Srinagar', items: [['trami', 1], ['seekh-kabab', 1]], status: 'done' },
+      { d: 4, h: 18, name: 'Priya Koul', phone: '9798123456', type: 'delivery', addr: 'Sonwar, Srinagar', items: [['paneer-tikka', 1], ['garlic-bread', 1]], status: 'done' },
+      { d: 5, h: 20, name: 'Sameer Ahmed', phone: '9906123456', type: 'delivery', addr: 'Soura, near Achan', items: [['chicken-tikka', 2], ['coke', 2]], status: 'done' },
       { d: 6, h: 13, name: 'Nidhi Verma', phone: '9887123456', type: 'pickup', addr: '', items: [['peri-veg', 1], ['kahwa', 1]], status: 'done' }
     ];
 
@@ -950,7 +950,7 @@
     if (t.hasAttribute('data-wa-for')) {
       var o = state.orders.filter(function (x) { return x.id === t.getAttribute('data-wa-for'); })[0];
       if (!o) return;
-      var msg = 'Hi ' + (o.name || 'there') + '! This is Pizza in the Restaurant. Your order ' + o.id + ' is ' +
+      var msg = 'Hi ' + (o.name || 'there') + '! This is Khan Restaurant. Your order ' + o.id + ' is ' +
         (o.status === 'done' ? 'ready' : 'confirmed') + ' — ' + rupees(o.total) + '. Thank you! 🙏';
       window.open('https://wa.me/' + waNumber(o.phone) + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     }
@@ -1112,7 +1112,7 @@
     renderOrders();
     toast('Order ' + order.id + ' saved');
     if (openWa) {
-      var msg = 'Hi ' + order.name + '! This is Pizza in the Restaurant. We have your order ' + order.id + ' — ' +
+      var msg = 'Hi ' + order.name + '! This is Khan Restaurant. We have your order ' + order.id + ' — ' +
         rupees(order.total) + '. ' + (order.type === 'pickup' ? 'It will be ready for pickup soon.' : 'We are sending it to your address.') + ' Thank you!';
       window.open('https://wa.me/' + waNumber(order.phone) + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     }

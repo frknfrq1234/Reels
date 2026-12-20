@@ -1,29 +1,29 @@
 # Reels
 
-Contains the **Asif Electricals** website and promo reels, plus the **Pizza in the Restaurant** website.
+Contains the **Asif Electricals** website and promo reels, plus the **Khan Restaurant** website.
 
 ## 🌐 Websites
 
 | Site | Path | Live |
 |---|---|---|
 | Asif Electricals | `index.html` | https://frknfrq1234.github.io/Reels/ |
-| **Pizza in the Restaurant** (new) | `pizza/index.html` | https://frknfrq1234.github.io/Reels/pizza/ |
+| **Khan Restaurant** (new) | `pizza/index.html` | https://frknfrq1234.github.io/Reels/pizza/ |
 
 ---
 
-## 🍕 Pizza in the Restaurant
+## 🍕 Khan Restaurant
 
-Wood-fired pizzeria + Kashmiri wazwan kitchen, Jammu.
+Wood-fired pizzeria + Kashmiri wazwan kitchen, Soura, Srinagar.
 
-- **Phone / WhatsApp:** 📞 **+91 97979 49420**
+- **Phone / WhatsApp:** 📞 **+91 91499 65400**
 - **Cart:** add items from the menu, quantities persist in `localStorage`
-- **Checkout:** the cart builds an itemised order message and opens **WhatsApp** (`wa.me/919797949420`) in a new tab — no online payment
+- **Checkout:** the cart builds an itemised order message and opens **WhatsApp** (`wa.me/919149965400`) in a new tab — no online payment
 - **Menu:** corn & mushroom pizza, chicken burst pizza, margherita, paneer tikka, wazwan special, plus **Kashmiri wazwan** (trami, rogan josh, rista, gushtaba, tabak maaz, seekh kabab, nadru monje, dum aloo) and sides/drinks (kahwa, phirni, garlic bread)
 - **Wazwan is highlighted** in its own dark copper-toned band with a "Kashmir's pride" ribbon, and has its own ★ filter tab in the menu
 
 ### Look at it
 
-![Pizza in the Restaurant home page](pizza/screenshots/home-desktop.png)
+![Khan Restaurant home page](pizza/screenshots/home-desktop.png)
 
 More views in `pizza/screenshots/`:
 
