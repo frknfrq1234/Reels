@@ -215,6 +215,22 @@
   .publish p{color:rgba(248,241,229,.72);font-size:.82rem;line-height:1.6}
   .publish ol{margin:.7rem 0 0;padding-left:1.2rem;color:rgba(248,241,229,.8);font-size:.82rem;line-height:1.7}
   .publish .actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+  .publish-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.45rem}
+  .pstate{font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.26rem .5rem;border-radius:99px;background:rgba(248,241,229,.14);color:rgba(248,241,229,.82);white-space:nowrap}
+  .pstate.ok{background:rgba(70,160,105,.24);color:#b3e9c3}
+  .pstate.err{background:rgba(196,70,45,.3);color:#ffbcae}
+  .pstate.busy{background:rgba(217,164,65,.24);color:var(--saffron-2)}
+  .publish .field{background:rgba(248,241,229,.08);border-color:rgba(248,241,229,.22);color:var(--cream)}
+  .publish .field::placeholder{color:rgba(248,241,229,.38)}
+  .pnote{font-size:.75rem;line-height:1.6;color:rgba(248,241,229,.62);margin-top:.55rem}
+  .pnote a{color:var(--saffron-2);text-decoration:underline;text-underline-offset:2px}
+  .publish code{background:rgba(248,241,229,.13);padding:.05rem .3rem;border-radius:4px;font-size:.92em}
+  .pcheck{display:flex;align-items:center;gap:.5rem;margin-top:.85rem;font-size:.8rem;color:rgba(248,241,229,.86);cursor:pointer}
+  .pcheck input{width:16px;height:16px;accent-color:var(--saffron)}
+  .pdetails{margin-top:1rem;border-top:1px solid rgba(248,241,229,.16);padding-top:.55rem}
+  .pdetails summary{cursor:pointer;font-size:.76rem;color:rgba(248,241,229,.68)}
+  .pdetails summary:hover{color:var(--cream)}
+  .pdetails ol{font-size:.78rem}
   .publish .btn--ghost{background:rgba(248,241,229,.1);border-color:rgba(248,241,229,.25);color:var(--cream)}
   .note{font-size:.78rem;line-height:1.6;color:#6b5a4a;background:rgba(239,169,61,.1);border-left:3px solid var(--saffron);border-radius:0 10px 10px 0;padding:.65rem .85rem;margin-top:.8rem}
 
@@ -485,17 +501,40 @@
 
       <div class="settings-grid" style="margin-top:12px">
         <div class="publish">
-          <h3>Publish to every customer</h3>
-          <p>Your saved menu and settings live in this browser. To put them on the live website (frknfrq1234.github.io/Reels/pizza), replace one file in the repository.</p>
-          <ol>
-            <li>Press <strong>Save changes</strong>, then <strong>Download menu.json</strong> in the Menu tab.</li>
-            <li>Open the GitHub upload page and add that file to the <code>pizza</code> folder (overwrite the old one).</li>
-            <li>Wait ~1 minute — the site reloads the new menu for everyone.</li>
-          </ol>
-          <div class="actions">
-            <a class="btn btn--primary" href="https://github.com/frknfrq1234/Reels/upload/main/pizza" target="_blank" rel="noopener">Open GitHub upload</a>
-            <button class="btn btn--ghost" id="downloadJson2">Download menu.json</button>
+          <div class="publish-head">
+            <h3>Publish to every customer</h3>
+            <span class="pstate" id="publishState">Not connected</span>
           </div>
+          <p>Saved changes show instantly in <strong>this</strong> browser. Publishing copies <code>menu.json</code> to your GitHub repository, so prices, sold-out dishes, the phone number and opening hours reach every visitor in about a minute.</p>
+
+          <div id="pubSetup">
+            <label class="lb" for="ghToken" style="color:rgba(248,241,229,.75);margin-top:.9rem">GitHub access token</label>
+            <input class="field" id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false" />
+            <p class="pnote">Create a <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">fine-grained token</a> for the <b>Reels</b> repository with <b>Contents: read and write</b>. Paste it here once — it stays in this browser and you can revoke it on GitHub any time.</p>
+            <div class="actions"><button class="btn btn--primary" id="saveToken">Connect GitHub</button></div>
+          </div>
+
+          <div id="pubReady" hidden>
+            <p class="pnote">Connected to <b>frknfrq1234/Reels</b> · <span id="publishLast">never published</span></p>
+            <label class="pcheck"><input type="checkbox" id="autoPublish" checked /> Publish automatically after every save</label>
+            <div class="actions">
+              <button class="btn btn--primary" id="publishNow">Publish to live site</button>
+              <button class="btn btn--ghost" id="forgetToken">Disconnect</button>
+            </div>
+          </div>
+
+          <details class="pdetails">
+            <summary>Publish by hand instead</summary>
+            <ol>
+              <li>Press <strong>Save changes</strong>, then <strong>Download menu.json</strong> in the Menu tab.</li>
+              <li>Open the GitHub upload page and add that file to the <code>pizza</code> folder (overwrite the old one).</li>
+              <li>Wait ~1 minute — the site reloads the new menu for everyone.</li>
+            </ol>
+            <div class="actions">
+              <a class="btn btn--ghost" href="https://github.com/frknfrq1234/Reels/upload/main/pizza" target="_blank" rel="noopener">Open GitHub upload</a>
+              <button class="btn btn--ghost" id="downloadJson2">Download menu.json</button>
+            </div>
+          </details>
         </div>
 
         <div class="card">
@@ -1272,20 +1311,29 @@
   $('#menuSearch').addEventListener('input', function (e) { state.menuSearch = e.target.value; renderMenuEditor(); });
   $('#menuCat').addEventListener('change', function (e) { state.menuCat = e.target.value; renderMenuEditor(); });
 
-  function saveData() {
-    var payload = {
-      updated: new Date().toISOString().slice(0, 10),
+  function payload() {
+    return {
+      updated: new Date().toISOString(),
       settings: state.data.settings,
       items: state.data.items
     };
-    if (!writeJSON(K_DATA, payload)) { toast('Could not save — browser storage is full'); return false; }
+  }
+
+  function saveData() {
+    if (!writeJSON(K_DATA, payload())) { toast('Could not save — browser storage is full'); return false; }
     state.dirty = false;
     updateMenuState();
     return true;
   }
 
+  function savedHint() {
+    if (!ghToken()) { toast('Saved in this browser only — connect GitHub to publish'); return; }
+    if (localStorage.getItem(K_AUTO) === '0') { toast('Saved — press Publish to go live'); return; }
+    // auto-publish will report its own result
+  }
+
   function saveAll() {
-    if (saveData()) toast('Saved to this browser');
+    if (saveData()) { savedHint(); maybeAutoPublish(); }
   }
   $('#saveMenu').addEventListener('click', saveAll);
   $('#topSave').addEventListener('click', saveAll);
@@ -1383,7 +1431,7 @@
     s.deliveryFee = Math.max(0, parseInt($('#sFee').value, 10) || 0);
     s.freeOver = Math.max(0, parseInt($('#sFree').value, 10) || 0);
     state.dirty = true;
-    if (saveData()) toast('Settings saved');
+    if (saveData()) { savedHint(); maybeAutoPublish(); }
     renderSettings();
   });
 
@@ -1396,6 +1444,138 @@
     $('#curPass').value = ''; $('#newPass').value = '';
     toast('Passcode updated');
   });
+
+  /* ==================== publish to the live site ==================== */
+  var K_TOKEN = 'pwz_gh_token';
+  var K_PUB = 'pwz_last_publish';
+  var K_AUTO = 'pwz_autopublish';
+  var GH_REPO = 'frknfrq1234/Reels';
+  var GH_PATH = 'pizza/menu.json';
+  var GH_BRANCH = 'main';
+  var publishing = false;
+
+  function ghToken() { return localStorage.getItem(K_TOKEN) || ''; }
+
+  function setPublishState(text, kind) {
+    var el = $('#publishState');
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'pstate' + (kind ? ' ' + kind : '');
+  }
+
+  function fmtWhen(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return iso;
+    return d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  }
+
+  function renderPublish() {
+    var setup = $('#pubSetup'), ready = $('#pubReady');
+    if (!setup || !ready) return;
+    var token = ghToken();
+    setup.hidden = !!token;
+    ready.hidden = !token;
+    $('#publishLast').textContent = localStorage.getItem(K_PUB)
+      ? 'last published ' + fmtWhen(localStorage.getItem(K_PUB))
+      : 'never published from this device';
+    $('#autoPublish').checked = localStorage.getItem(K_AUTO) !== '0';
+    setPublishState(token ? 'Connected' : 'Not connected', token ? 'ok' : '');
+  }
+
+  function toBase64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var out = '', step = 0x8000;
+    for (var i = 0; i < bytes.length; i += step) {
+      out += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+    }
+    return btoa(out);
+  }
+
+  function ghErrorMessage(res) {
+    return res.json().then(function (j) {
+      if (res.status === 401) return 'GitHub rejected the token';
+      if (res.status === 403) return 'This token cannot write to the repository';
+      if (res.status === 404) return 'Repository or file not found for this token';
+      if (res.status === 409) return 'The file changed at the same time — try again';
+      return (j && j.message) ? j.message : ('GitHub error ' + res.status);
+    }, function () {
+      return 'GitHub error ' + res.status;
+    });
+  }
+
+  async function publishLive(silent) {
+    if (publishing) return false;
+    var token = ghToken();
+    if (!token) { if (!silent) toast('Connect GitHub first'); return false; }
+    publishing = true;
+    setPublishState('Publishing…', 'busy');
+    var api = 'https://api.github.com/repos/' + GH_REPO + '/contents/' + GH_PATH;
+    var headers = {
+      Authorization: 'Bearer ' + token,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    try {
+      var cur = await fetch(api + '?ref=' + GH_BRANCH, { headers: headers, cache: 'no-store' });
+      var sha = null;
+      if (cur.status === 404) sha = null;
+      else if (!cur.ok) throw new Error(await ghErrorMessage(cur));
+      else sha = (await cur.json()).sha;
+
+      var file = JSON.stringify(payload(), null, 2) + '\n';
+      var body = {
+        message: 'Update menu and settings from the admin panel',
+        content: toBase64(file),
+        branch: GH_BRANCH
+      };
+      if (sha) body.sha = sha;
+
+      var put = await fetch(api, {
+        method: 'PUT',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+        body: JSON.stringify(body)
+      });
+      if (!put.ok) throw new Error(await ghErrorMessage(put));
+
+      localStorage.setItem(K_PUB, new Date().toISOString());
+      renderPublish();
+      setPublishState('Published', 'ok');
+      toast(silent ? 'Saved and published — live in about a minute' : 'Published — the live site updates in about a minute');
+      return true;
+    } catch (e) {
+      setPublishState('Publish failed', 'err');
+      toast((silent ? 'Saved here, but publishing failed: ' : 'Publish failed: ') + (e.message || 'network error'));
+      return false;
+    } finally {
+      publishing = false;
+    }
+  }
+
+  function maybeAutoPublish() {
+    if (ghToken() && localStorage.getItem(K_AUTO) !== '0') publishLive(true);
+  }
+
+  $('#saveToken').addEventListener('click', function () {
+    var t = $('#ghToken').value.trim();
+    if (t.length < 20) { toast('That does not look like a GitHub token'); return; }
+    localStorage.setItem(K_TOKEN, t);
+    $('#ghToken').value = '';
+    renderPublish();
+    toast('Connected — changes publish on save');
+  });
+
+  $('#forgetToken').addEventListener('click', function () {
+    if (!confirm('Disconnect GitHub? Changes will stay in this browser until you publish by hand.')) return;
+    localStorage.removeItem(K_TOKEN);
+    renderPublish();
+    toast('Disconnected');
+  });
+
+  $('#autoPublish').addEventListener('change', function (e) {
+    localStorage.setItem(K_AUTO, e.target.checked ? '1' : '0');
+  });
+
+  $('#publishNow').addEventListener('click', function () { publishLive(false); });
 
   /* ==================== backup ==================== */
   $('#exportAll').addEventListener('click', function () {
@@ -1463,6 +1643,7 @@
     renderOrders();
     renderMenuEditor();
     renderSettings();
+    renderPublish();
     setView(state.view);
   }
 })();

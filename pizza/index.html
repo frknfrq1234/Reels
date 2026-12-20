@@ -1792,19 +1792,30 @@
     saveCart();
   }
 
+  function stamp(d) {
+    return (d && Date.parse(d.updated)) || 0;
+  }
+
   function loadSiteData() {
     return new Promise(function (resolve) {
       var local = null;
       try { local = JSON.parse(localStorage.getItem('pwz_site_data') || 'null'); } catch (e) {}
-      if (local && Array.isArray(local.items) && local.items.length) {
-        applySiteData(local);
-        resolve();
-        return;
-      }
+      var hasLocal = !!(local && Array.isArray(local.items) && local.items.length);
+
       fetch('menu.json', { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (json) { if (json) applySiteData(json); })
-        .catch(function () {})
+        .then(function (remote) {
+          var hasRemote = !!(remote && Array.isArray(remote.items) && remote.items.length);
+          if (hasRemote && (!hasLocal || stamp(remote) >= stamp(local))) {
+            applySiteData(remote);
+            try { localStorage.setItem('pwz_site_data', JSON.stringify(remote)); } catch (e) {}
+          } else if (hasLocal) {
+            applySiteData(local);
+          }
+        })
+        .catch(function () {
+          if (hasLocal) applySiteData(local);
+        })
         .then(resolve);
     });
   }
