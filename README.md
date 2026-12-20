@@ -1,17 +1,17 @@
 # Reels
 
-Contains the **Asif Electricals** website and promo reels, plus the **Pizza Wazwan** restaurant website.
+Contains the **Asif Electricals** website and promo reels, plus the **Pizza in the Restaurant** website.
 
 ## 🌐 Websites
 
 | Site | Path | Live |
 |---|---|---|
 | Asif Electricals | `index.html` | https://frknfrq1234.github.io/Reels/ |
-| **Pizza Wazwan** (new) | `pizza/index.html` | https://frknfrq1234.github.io/Reels/pizza/ |
+| **Pizza in the Restaurant** (new) | `pizza/index.html` | https://frknfrq1234.github.io/Reels/pizza/ |
 
 ---
 
-## 🍕 Pizza Wazwan
+## 🍕 Pizza in the Restaurant
 
 Wood-fired pizzeria + Kashmiri wazwan kitchen, Jammu.
 
@@ -23,7 +23,7 @@ Wood-fired pizzeria + Kashmiri wazwan kitchen, Jammu.
 
 ### Look at it
 
-![Pizza Wazwan home page](pizza/screenshots/home-desktop.png)
+![Pizza in the Restaurant home page](pizza/screenshots/home-desktop.png)
 
 More views in `pizza/screenshots/`:
 
