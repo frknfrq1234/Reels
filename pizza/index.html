@@ -234,7 +234,9 @@
   .hero-chip small{color:var(--muted);font-size:.72rem}
   .hero-chip--rating{top:12%;left:-14px}
   .hero-chip--open{bottom:14%;right:-10px}
-  .hero-chip .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(239,169,61,.18);font-size:1rem}
+  .hero-chip .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(239,169,61,.18);color:#b8791f}
+  .hero-chip .ic svg{width:18px;height:18px;fill:currentColor}
+  .hero-chip--open .ic svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .hero-chip--open .ic{background:rgba(37,211,102,.16)}
   .hero-leaf{
     position:absolute;right:-46px;top:-34px;width:120px;height:120px;fill:var(--chilli);
@@ -285,11 +287,12 @@
     position:relative;
   }
   .dish:hover{transform:translateY(-5px);box-shadow:0 26px 46px -22px rgba(21,16,12,.45);border-color:rgba(21,16,12,.2)}
-  .dish-media{position:relative;aspect-ratio:16/11;overflow:hidden;display:grid;place-items:center}
+  .dish-media{position:relative;aspect-ratio:16/11;overflow:hidden;display:grid;place-items:center;background:var(--cream-2)}
   .dish-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
   .dish:hover .dish-media img{transform:scale(1.055)}
-  .dish-emoji{font-size:3.4rem;filter:drop-shadow(0 8px 14px rgba(21,16,12,.28));transform:rotate(-6deg);transition:transform .35s var(--ease)}
-  .dish:hover .dish-emoji{transform:rotate(0) scale(1.06)}
+  .dish-icon{display:grid;place-items:center;color:rgba(48,28,12,.62);transform:rotate(-5deg);transition:transform .35s var(--ease)}
+  .dish-icon svg{width:74px;height:74px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+  .dish:hover .dish-icon{transform:rotate(0) scale(1.06)}
   .tone-a{background:radial-gradient(120% 120% at 22% 12%,#f9dfae,#eeb04d 52%,#c97a2b)}
   .tone-b{background:radial-gradient(120% 120% at 22% 12%,#e7edc9,#a9c072 52%,#6d8c46)}
   .tone-c{background:radial-gradient(120% 120% at 22% 12%,#f6c9ae,#dd7a52 52%,#a83f28)}
@@ -388,6 +391,7 @@
   .trami-body p{font-size:.85rem;color:rgba(248,241,229,.7);margin-top:.35rem}
   .trami-body .dish-foot{margin-top:.9rem}
   .trami-body .price{color:var(--saffron-2)}
+  .trami-body .serves{font-size:.76rem;letter-spacing:.04em;color:rgba(248,241,229,.6);text-transform:uppercase}
   .trami-body .add-btn,.trami-body .stepper{background:rgba(217,164,65,.16);border:1px solid rgba(217,164,65,.4)}
   .trami-body .add-btn:hover{background:rgba(217,164,65,.26)}
 
@@ -401,7 +405,8 @@
   .dish--dark .dish-body p{color:rgba(248,241,229,.62)}
   .dish--dark .price{color:var(--saffron-2)}
   .dish--dark .dish-media{aspect-ratio:16/9}
-  .dish--dark .dish-emoji{font-size:2.9rem}
+  .dish--dark .dish-icon{color:rgba(248,241,229,.88)}
+  .dish--dark .dish-icon svg{width:52px;height:52px}
 
   /* ============================================================
      Feature strip
@@ -411,8 +416,9 @@
   .feature{display:flex;gap:.85rem;align-items:flex-start}
   .feature .ic{
     width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
-    background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:1.05rem;
+    background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);color:#b8791f;
   }
+  .feature .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .feature b{display:block;font-size:.92rem;font-weight:600;letter-spacing:-.01em}
   .feature span{font-size:.8rem;color:var(--muted);line-height:1.45;display:block;margin-top:.1rem}
 
@@ -456,7 +462,8 @@
     display:flex;flex-direction:column;gap:.55rem;transition:border-color .25s,transform .25s var(--ease);
   }
   .visit-card:hover{border-color:rgba(217,164,65,.45);transform:translateY(-3px)}
-  .visit-card .ic{font-size:1.35rem;margin-bottom:.2rem}
+  .visit-card .ic{margin-bottom:.2rem;color:var(--saffron-2)}
+  .visit-card .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .visit-card h3{font-size:1.05rem;color:#fff8ec}
   .visit-card p,.visit-card a{font-size:.86rem;color:rgba(248,241,229,.72);line-height:1.55}
   .visit-card a.phone{font-family:var(--display);font-size:1.35rem;color:var(--saffron-2);letter-spacing:-.01em;margin-top:.15rem}
@@ -497,12 +504,14 @@
     visibility:hidden;
   }
   .cart.open{transform:none;visibility:visible}
+  .cart:focus{outline:none}
   .cart-head{
     display:flex;align-items:center;justify-content:space-between;gap:1rem;
     padding:1.15rem 1.3rem;border-bottom:1px solid var(--line);flex:none;
     background:rgba(248,241,229,.9);
   }
   .cart-head h2{font-size:1.4rem;display:flex;align-items:center;gap:.6rem}
+  @media (max-width:560px){.cart-head h2{font-size:1.22rem}}
   .cart-head .cart-eyebrow{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.1rem}
   .cart-count-pill{
     font-family:var(--body);font-size:.72rem;font-weight:700;letter-spacing:0;
@@ -518,7 +527,8 @@
   .cart-body{flex:1;overflow-y:auto;padding:1.1rem 1.3rem;overscroll-behavior:contain}
   .cart-empty{text-align:center;padding:3rem 1rem;display:none}
   .cart-empty.show{display:block}
-  .cart-empty .big{font-size:2.6rem;display:block;margin-bottom:.8rem}
+  .cart-empty .big{display:block;margin-bottom:.7rem;color:var(--saffron)}
+  .cart-empty .big svg{width:62px;height:62px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linejoin:round}
   .cart-empty h3{font-size:1.15rem}
   .cart-empty p{font-size:.88rem;color:var(--muted);margin-top:.4rem;max-width:28ch;margin-inline:auto}
 
@@ -532,6 +542,7 @@
     overflow:hidden;flex:none;
   }
   .cart-thumb img{width:100%;height:100%;object-fit:cover}
+  .cart-thumb svg{width:26px;height:26px;fill:none;stroke:rgba(48,28,12,.62);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
   .cart-line h4{font-size:.9rem;font-weight:600;letter-spacing:-.01em;line-height:1.3}
   .cart-line .unit{font-size:.76rem;color:var(--muted);margin-top:.1rem}
   .cart-line .line-right{text-align:right}
@@ -569,7 +580,7 @@
   }
   .field input::placeholder,.field textarea::placeholder{color:#a89785}
   .field input:focus,.field textarea:focus{outline:none;border-color:var(--saffron);box-shadow:0 0 0 3px rgba(239,169,61,.2)}
-  .field textarea{resize:vertical;min-height:54px}
+  .field textarea{resize:none;min-height:54px}
   .field.invalid input,.field.invalid textarea{border-color:var(--chilli);box-shadow:0 0 0 3px rgba(189,59,40,.13)}
   .hide{display:none !important}
 
@@ -662,6 +673,7 @@
   @media (max-width:860px){
     .nav{display:none}
     .burger{display:grid}
+    .head-actions > .btn--primary{display:none}
     .site-head .wrap{min-height:66px}
     .brand-mark{width:40px;height:40px;border-radius:12px}
     .brand-name{font-size:1.12rem}
@@ -674,8 +686,8 @@
   }
   @media (max-width:560px){
     .hero{padding-top:1.8rem}
-    .hero-stats{gap:.9rem}
-    .stat + .stat{padding-left:.9rem}
+    .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem .6rem}
+    .stat + .stat{padding-left:0;border-left:0}
     .stat b{font-size:1.08rem}
     .stat span{font-size:.62rem}
     .hero-chip{font-size:.72rem;padding:.55rem .7rem}
@@ -687,7 +699,11 @@
     .row-2{grid-template-columns:1fr}
     .field input,.field textarea{font-size:16px}
     .cart{width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
-    .cart-head{position:sticky;top:0;z-index:3}
+    .cart-head{position:sticky;top:0;z-index:3;padding:.8rem 1.1rem;background:var(--cream)}
+    .cart-foot{padding:1rem 1.1rem max(1.4rem,env(safe-area-inset-bottom))}
+    .seg{margin-bottom:.7rem}
+    .fields{gap:.45rem}
+    .field textarea{min-height:46px}
     .cart-body{overflow:visible;flex:none}
     .cart-foot{padding-bottom:max(1.4rem,env(safe-area-inset-bottom))}
     .cart-empty{padding:2rem 1rem}
@@ -794,11 +810,11 @@
           <img src="assets/hero.jpg" alt="Wood-fired pizza served beside a copper Kashmiri wazwan trami" width="1000" height="1250" />
         </div>
         <div class="hero-chip hero-chip--rating">
-          <span class="ic" aria-hidden="true">⭐</span>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.3 6.3L12 16.8l-5.8 3.2 1.3-6.3L2.8 9.3l6.4-.8z"/></svg></span>
           <span><b>Jammu's favourite</b><small>Pizza + wazwan, one roof</small></span>
         </div>
         <div class="hero-chip hero-chip--open">
-          <span class="ic" aria-hidden="true">🔥</span>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c.4 2.6 1.6 3.9 3 5.4A7 7 0 0118.4 12a6.4 6.4 0 11-12.8 0c0-2.4 1-4.2 2.4-5.8.1 2 .8 3 1.8 3.5-.4-3.1.9-5.8 3.2-7.7z"/></svg></span>
           <span><b>Wazwan Trami · ₹1,299</b><small>Slow-cooked, made for two</small></span>
         </div>
       </div>
@@ -863,7 +879,7 @@
             <h3>Wazwan Trami <span style="font-size:.8rem;font-family:var(--body);font-weight:400;opacity:.6">· for two</span></h3>
             <p>Rice, rogan josh, rista, gushtaba, tabak maaz, seekh kabab &amp; nadru monje — served the traditional way, on one trami.</p>
             <div class="dish-foot">
-              <span class="price">₹1,299</span>
+              <span class="serves">Serves 2–3 · copper trami</span>
               <span data-slot="trami"></span>
             </div>
           </div>
@@ -881,10 +897,10 @@
   <!-- ================= FEATURES ================= -->
   <section class="features">
     <div class="wrap features-grid">
-      <div class="feature reveal"><span class="ic" aria-hidden="true">🔥</span><div><b>Wood-fired, not conveyor</b><span>Charred crust, 90 seconds at 400°C.</span></div></div>
-      <div class="feature reveal"><span class="ic" aria-hidden="true">🫕</span><div><b>A real waza in the kitchen</b><span>Kashmiri wazwan, cooked in copper.</span></div></div>
-      <div class="feature reveal"><span class="ic" aria-hidden="true">🛵</span><div><b>Hot in 25–30 minutes</b><span>Across Jammu city. Free over ₹499.</span></div></div>
-      <div class="feature reveal"><span class="ic" aria-hidden="true">☕</span><div><b>Kahwa on the house</b><span>Saffron kahwa with every trami.</span></div></div>
+      <div class="feature reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c.4 2.6 1.6 3.9 3 5.4A7 7 0 0118.4 12a6.4 6.4 0 11-12.8 0c0-2.4 1-4.2 2.4-5.8.1 2 .8 3 1.8 3.5-.4-3.1.9-5.8 3.2-7.7z"/></svg></span><div><b>Wood-fired, not conveyor</b><span>Charred crust, 90 seconds at 400°C.</span></div></div>
+      <div class="feature reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v3.4A5.6 5.6 0 0114.4 19H9.6A5.6 5.6 0 014 13.4V10z"/><path d="M2.4 10h2M19.6 10h2"/><path d="M9 6.6c0-1 .8-1.3.8-2.3M13.6 6.6c0-1 .8-1.3.8-2.3"/></svg></span><div><b>A real waza in the kitchen</b><span>Kashmiri wazwan, cooked in copper.</span></div></div>
+      <div class="feature reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.1 10.1a2 2 0 01-2 1.9H8.1a2 2 0 01-2-1.9L5 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg></span><div><b>Hot in 25–30 minutes</b><span>Across Jammu city. Free over ₹499.</span></div></div>
+      <div class="feature reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9h11v4.6a5 5 0 01-5 5h-1a5 5 0 01-5-5V9z"/><path d="M15.6 10h1.7a2.6 2.6 0 010 5.2h-1.7"/><path d="M7.9 3.6v2.2M11.8 3.6v2.2"/></svg></span><div><b>Kahwa on the house</b><span>Saffron kahwa with every trami.</span></div></div>
     </div>
   </section>
 
@@ -923,7 +939,7 @@
       </div>
       <div class="visit-grid">
         <div class="visit-card reveal">
-          <span class="ic" aria-hidden="true">☎️</span>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.25 1z"/></svg></span>
           <div>
             <h3>Call or WhatsApp</h3>
             <a class="phone" href="tel:+919797949420">+91 97979 49420</a>
@@ -931,14 +947,14 @@
           </div>
         </div>
         <div class="visit-card reveal">
-          <span class="ic" aria-hidden="true">🕒</span>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.4V12l3.1 1.9"/></svg></span>
           <div>
             <h3>Opening hours</h3>
             <p>Every day · 11:00 AM – 11:00 PM<br/>Wazwan trami: please order 1 hour ahead.</p>
           </div>
         </div>
         <div class="visit-card reveal">
-          <span class="ic" aria-hidden="true">📍</span>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.8 6.5-10.5a6.5 6.5 0 10-13 0C5.5 15.2 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.4"/></svg></span>
           <div>
             <h3>Find us</h3>
             <p>Shop 4, Channi Himmat Chowk,<br/>Jammu, J&amp;K 180015</p>
@@ -1015,7 +1031,7 @@
 
   <div class="cart-body" id="cartBody">
     <div class="cart-empty" id="cartEmpty">
-      <span class="big" aria-hidden="true">🍕</span>
+      <span class="big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2l8.2 16.4a1 1 0 01-1.2 1.4L12 19.4l-7 1.6a1 1 0 01-1.2-1.4L12 3.2z"/><circle cx="11" cy="9.4" r=".85"/><circle cx="13.4" cy="13.6" r=".85"/></svg></span>
       <h3>Your cart is empty</h3>
       <p>Add a pizza or a wazwan dish, then send the whole order to us on WhatsApp.</p>
       <button class="btn btn--dark btn--sm" id="emptyBrowse" style="margin-top:1rem">Browse the menu</button>
@@ -1085,57 +1101,70 @@
   /* ============================================================
      Menu data
      ============================================================ */
+  /* Line icons used on photo-less cards and in the UI */
+  var ICONS = {
+    slice: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l8.2 16.4a1 1 0 01-1.2 1.4L12 19.4l-7 1.6a1 1 0 01-1.2-1.4L12 3.2z"/><circle cx="11" cy="9.4" r=".85"/><circle cx="13.4" cy="13.6" r=".85"/></svg>',
+    pot: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v3.4A5.6 5.6 0 0114.4 19H9.6A5.6 5.6 0 014 13.4V10z"/><path d="M2.4 10h2M19.6 10h2"/><path d="M9 6.6c0-1 .8-1.3.8-2.3M13.6 6.6c0-1 .8-1.3.8-2.3"/></svg>',
+    cup: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9h11v4.6a5 5 0 01-5 5h-1a5 5 0 01-5-5V9z"/><path d="M15.6 10h1.7a2.6 2.6 0 010 5.2h-1.7"/><path d="M7.9 3.6v2.2M11.8 3.6v2.2"/></svg>',
+    glass: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.6h10l-1.3 15.1a2 2 0 01-2 1.9h-3.4a2 2 0 01-2-1.9L7 3.6z"/><path d="M7.7 9h8.6"/></svg>',
+    bread: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 12c0-3.4 3.9-6.1 8.6-6.1s8.6 2.7 8.6 6.1-3.9 6.1-8.6 6.1S3.4 15.4 3.4 12z"/><path d="M8.1 8.4l1.6 7.2M12 7.8v8.2M15.9 8.4L14.3 15.6"/></svg>',
+    fries: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 9.6h12.8L17 20H7L5.6 9.6z"/><path d="M8.6 9.6L8 4M12 9.6V3.4M15.4 9.6L16 4.4"/></svg>',
+    dip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 11.2h17.2l-2 6.3a2 2 0 01-1.9 1.4H7.3a2 2 0 01-1.9-1.4l-2-6.3z"/><path d="M8 11.2c0-2.2 1.8-4 4-4s4 1.8 4 4"/></svg>',
+    dessert: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10.6h14l-1.2 8.1a1.6 1.6 0 01-1.6 1.3H7.8a1.6 1.6 0 01-1.6-1.3L5 10.6z"/><path d="M5 10.6a7 7 0 0114 0"/><circle cx="12" cy="6.4" r="1.3"/></svg>',
+    leaf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4c0 9-5.5 14-12 14H4C4 10 10 6 16 6c1.4 0 2.7.3 4 1z"/><path d="M4 20L14 10"/></svg>'
+  };
+
   var MENU = [
     /* ---------- PIZZAS ---------- */
-    { id:'margherita', name:'Margherita Classica', cat:'pizza', diet:'veg', price:199, emoji:'🍕', tone:'tone-a',
+    { id:'margherita', name:'Margherita Classica', cat:'pizza', diet:'veg', price:199, img:'assets/margherita.jpg', badge:'Classic',
       desc:'San Marzano tomato, fior di latte, basil — the one that starts it all. 8".' },
-    { id:'corn', name:'Corn & Mushroom Pizza', cat:'pizza', diet:'veg', price:279, emoji:'🌽', tone:'tone-b', img:'assets/pizza-corn.jpg', badge:'Bestseller',
+    { id:'corn', name:'Corn & Mushroom Pizza', cat:'pizza', diet:'veg', price:279, img:'assets/pizza-corn.jpg', badge:'Bestseller',
       desc:'Sweet corn, sautéed mushrooms, mozzarella, oregano. 8".' },
-    { id:'mushroom', name:'Wild Mushroom & Truffle', cat:'pizza', diet:'veg', price:329, emoji:'🍄', tone:'tone-d', badge:"Chef's pick",
+    { id:'mushroom', name:'Wild Mushroom & Truffle', cat:'pizza', diet:'veg', price:329, img:'assets/mushroom.jpg', badge:"Chef's pick",
       desc:'Button & oyster mushrooms, truffle oil, parmesan, rocket. 8".' },
-    { id:'chicken-burst', name:'Chicken Burst Pizza', cat:'pizza', diet:'nonveg', price:399, emoji:'🍗', tone:'tone-c', img:'assets/pizza-chicken.jpg', badge:'Bestseller',
+    { id:'chicken-burst', name:'Chicken Burst Pizza', cat:'pizza', diet:'nonveg', price:399, img:'assets/pizza-chicken.jpg', badge:'Bestseller',
       desc:'Cheese-burst crust, tandoori chicken, red onion, capsicum, mint drizzle. 8".' },
-    { id:'paneer-tikka', name:'Paneer Tikka Pizza', cat:'pizza', diet:'veg', price:349, emoji:'🧀', tone:'tone-a',
+    { id:'paneer-tikka', name:'Paneer Tikka Pizza', cat:'pizza', diet:'veg', price:349, img:'assets/paneer-tikka.jpg',
       desc:'Smoked paneer, tikka masala, onion, coriander, mint mayo. 8".' },
-    { id:'wazwan-pizza', name:'Wazwan Special Pizza', cat:'pizza', diet:'nonveg', price:469, emoji:'🔥', tone:'tone-c', badge:'House signature',
+    { id:'wazwan-pizza', name:'Wazwan Special Pizza', cat:'pizza', diet:'nonveg', price:469, img:'assets/wazwan-pizza.jpg', badge:'House signature',
       desc:'Slow-cooked rogan josh shreds, saffron onion, mint chutney, Kashmiri chilli oil. 10".' },
-    { id:'peri-veg', name:'Peri Peri Veg Supreme', cat:'pizza', diet:'veg', price:369, emoji:'🫑', tone:'tone-b',
+    { id:'peri-veg', name:'Peri Peri Veg Supreme', cat:'pizza', diet:'veg', price:369, img:'assets/peri-veg.jpg',
       desc:'Peppers, olives, corn, jalapeño, peri peri dust. 8".' },
-    { id:'chicken-tikka', name:'Chicken Tikka Pizza', cat:'pizza', diet:'nonveg', price:379, emoji:'🍕', tone:'tone-c',
+    { id:'chicken-tikka', name:'Chicken Tikka Pizza', cat:'pizza', diet:'nonveg', price:379, img:'assets/chicken-tikka.jpg',
       desc:'Char-grilled tikka, onion, capsicum, mozzarella, mint. 8".' },
 
     /* ---------- WAZWAN ---------- */
-    { id:'trami', name:'Wazwan Trami (for two)', cat:'wazwan', diet:'nonveg', price:1299, emoji:'🫕', tone:'tone-d', img:'assets/wazwan.jpg', badge:"Kashmir's pride",
+    { id:'trami', name:'Wazwan Trami (for two)', cat:'wazwan', diet:'nonveg', price:1299, img:'assets/wazwan.jpg', badge:"Kashmir's pride",
       desc:'Rice, rogan josh, rista, gushtaba, tabak maaz, seekh kabab & nadru monje on one copper trami.' },
-    { id:'rogan-josh', name:'Rogan Josh', cat:'wazwan', diet:'nonveg', price:449, emoji:'🥘', tone:'tone-c',
+    { id:'rogan-josh', name:'Rogan Josh', cat:'wazwan', diet:'nonveg', price:449, img:'assets/rogan-josh.jpg',
       desc:'Lamb slow-cooked with Kashmiri chilli, fennel and dry ginger. Deep, red, unhurried.' },
-    { id:'rista', name:'Rista', cat:'wazwan', diet:'nonveg', price:399, emoji:'🍲', tone:'tone-d',
+    { id:'rista', name:'Rista', cat:'wazwan', diet:'nonveg', price:399, img:'assets/rista.jpg',
       desc:'Hand-pounded mutton meatballs simmered in a saffron-tinted red gravy.' },
-    { id:'gushtaba', name:'Gushtaba', cat:'wazwan', diet:'nonveg', price:429, emoji:'🥣', tone:'tone-e',
+    { id:'gushtaba', name:'Gushtaba', cat:'wazwan', diet:'nonveg', price:429, img:'assets/gushtaba.jpg',
       desc:'The finale of a wazwan — pounded mutton in a mild yogurt and cardamom gravy.' },
-    { id:'tabak-maaz', name:'Tabak Maaz', cat:'wazwan', diet:'nonveg', price:399, emoji:'🍖', tone:'tone-d',
+    { id:'tabak-maaz', name:'Tabak Maaz', cat:'wazwan', diet:'nonveg', price:399, img:'assets/tabak-maaz.jpg',
       desc:'Twice-cooked lamb ribs, crisp outside, melting inside. With a pinch of Kashmiri salt.' },
-    { id:'seekh-kabab', name:'Seekh Kabab', cat:'wazwan', diet:'nonveg', price:299, emoji:'🍢', tone:'tone-c',
+    { id:'seekh-kabab', name:'Seekh Kabab', cat:'wazwan', diet:'nonveg', price:299, icon:'pot', tone:'tone-c',
       desc:'Charcoal-grilled minced lamb, garlic, green chilli. Smoky, never dry.' },
-    { id:'yakhni', name:'Mutton Yakhni', cat:'wazwan', diet:'nonveg', price:429, emoji:'🥛', tone:'tone-e',
+    { id:'yakhni', name:'Mutton Yakhni', cat:'wazwan', diet:'nonveg', price:429, icon:'pot', tone:'tone-e',
       desc:'Yogurt, fennel and cardamom — the gentlest dish on the wazwan table.' },
-    { id:'nadru-monje', name:'Nadru Monje', cat:'wazwan', diet:'veg', price:249, emoji:'🌸', tone:'tone-b',
+    { id:'nadru-monje', name:'Nadru Monje', cat:'wazwan', diet:'veg', price:249, icon:'leaf', tone:'tone-b',
       desc:'Lotus-stem fritters, Kashmiri-style — crisp, lightly spiced, addictive.' },
-    { id:'dum-aloo', name:'Kashmiri Dum Aloo', cat:'wazwan', diet:'veg', price:229, emoji:'🥔', tone:'tone-a',
+    { id:'dum-aloo', name:'Kashmiri Dum Aloo', cat:'wazwan', diet:'veg', price:229, icon:'pot', tone:'tone-a',
       desc:'Baby potatoes in a fennel-yogurt gravy, finished with dried mint.' },
 
     /* ---------- SIDES & DRINKS ---------- */
-    { id:'garlic-bread', name:'Garlic Bread', cat:'sides', diet:'veg', price:139, emoji:'🥖', tone:'tone-e',
+    { id:'garlic-bread', name:'Garlic Bread', cat:'sides', diet:'veg', price:139, icon:'bread', tone:'tone-e',
       desc:'Wood-fired, butter-garlic, parsley, a little parmesan.' },
-    { id:'peri-fries', name:'Peri Peri Fries', cat:'sides', diet:'veg', price:149, emoji:'🍟', tone:'tone-a',
+    { id:'peri-fries', name:'Peri Peri Fries', cat:'sides', diet:'veg', price:149, icon:'fries', tone:'tone-a',
       desc:'Crisp fries, peri peri dust, garlic aioli on the side.' },
-    { id:'cheesy-dip', name:'Cheesy Dip', cat:'sides', diet:'veg', price:59, emoji:'🧀', tone:'tone-e',
+    { id:'cheesy-dip', name:'Cheesy Dip', cat:'sides', diet:'veg', price:59, icon:'dip', tone:'tone-e',
       desc:'Warm cheese sauce — for crusts, fries and everything else.' },
-    { id:'kahwa', name:'Saffron Kahwa', cat:'sides', diet:'veg', price:99, emoji:'☕', tone:'tone-d', badge:'Kashmiri',
+    { id:'kahwa', name:'Saffron Kahwa', cat:'sides', diet:'veg', price:99, icon:'cup', tone:'tone-d', badge:'Kashmiri',
       desc:'Green tea with saffron, almond and cinnamon. Served in a samovar.' },
-    { id:'phirni', name:'Kashmiri Phirni', cat:'sides', diet:'veg', price:119, emoji:'🍮', tone:'tone-e',
+    { id:'phirni', name:'Kashmiri Phirni', cat:'sides', diet:'veg', price:119, icon:'dessert', tone:'tone-e',
       desc:'Slow-cooked rice pudding, cardamom, pistachio, rose.' },
-    { id:'coke', name:'Soft Drink', cat:'sides', diet:'veg', price:60, emoji:'🥤', tone:'tone-f',
+    { id:'coke', name:'Soft Drink', cat:'sides', diet:'veg', price:60, icon:'glass', tone:'tone-f',
       desc:'Chilled cola / lemonade, 300 ml.' }
   ];
 
@@ -1205,7 +1234,7 @@
   function cardHTML(item, dark) {
     var media = item.img
       ? '<img src="' + item.img + '" alt="' + item.name + '" loading="lazy" decoding="async" />'
-      : '<span class="dish-emoji" aria-hidden="true">' + item.emoji + '</span>';
+      : '<span class="dish-icon" aria-hidden="true">' + ICONS[item.icon || 'slice'] + '</span>';
     return '' +
       '<article class="dish' + (dark ? ' dish--dark' : '') + '" data-cat="' + item.cat + '" data-id="' + item.id + '">' +
         '<div class="dish-media ' + (item.img ? 'has-img' : item.tone) + '">' +
@@ -1319,7 +1348,7 @@
       var qty = cart[id];
       var thumb = item.img
         ? '<span class="cart-thumb"><img src="' + item.img + '" alt="" /></span>'
-        : '<span class="cart-thumb ' + item.tone + '">' + item.emoji + '</span>';
+        : '<span class="cart-thumb ' + item.tone + '">' + ICONS[item.icon || 'slice'] + '</span>';
       return '<div class="cart-line">' +
         thumb +
         '<div>' +
@@ -1403,8 +1432,7 @@
     $('#mobileBar').classList.remove('show');
     renderCart();
     setTimeout(function () {
-      var closeBtn = $('#cartClose');
-      if (closeBtn) closeBtn.focus();
+      try { cartEl.focus({ preventScroll: true }); } catch (err) { cartEl.focus(); }
     }, 120);
   }
 
@@ -1535,6 +1563,24 @@
   waOrder.addEventListener('mouseenter', function () {
     if (cartCount()) waOrder.href = buildWaUrl();
   });
+
+  /* If a photo fails to load, fall back to the line-art tile */
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    var card = img.closest('.dish');
+    if (!card) return;
+    var item = BY_ID[card.getAttribute('data-id')];
+    if (!item) return;
+    var media = card.querySelector('.dish-media');
+    if (!media) return;
+    img.remove();
+    var span = document.createElement('span');
+    span.className = 'dish-icon';
+    span.setAttribute('aria-hidden', 'true');
+    span.innerHTML = ICONS[item.icon || 'slice'];
+    media.appendChild(span);
+  }, true);
 
   /* ============================================================
      Global click delegation for cart controls

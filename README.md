@@ -21,16 +21,31 @@ Wood-fired pizzeria + Kashmiri wazwan kitchen, Jammu.
 - **Menu:** corn & mushroom pizza, chicken burst pizza, margherita, paneer tikka, wazwan special, plus **Kashmiri wazwan** (trami, rogan josh, rista, gushtaba, tabak maaz, seekh kabab, nadru monje, dum aloo) and sides/drinks (kahwa, phirni, garlic bread)
 - **Wazwan is highlighted** in its own dark copper-toned band with a "Kashmir's pride" ribbon, and has its own ★ filter tab in the menu
 
+### Look at it
+
+![Pizza Wazwan home page](pizza/screenshots/home-desktop.png)
+
+More views in `pizza/screenshots/`:
+
+| File | View |
+|---|---|
+| `home-desktop.png` | Hero + header |
+| `menu-desktop.png` | Full menu grid (23 dishes) |
+| `wazwan-desktop.png` | Highlighted Kashmiri wazwan band |
+| `cart-desktop.png` | Cart drawer, delivery form, WhatsApp checkout |
+| `home-mobile.png` | Phone hero |
+| `cart-mobile.png` | Phone cart |
+
 ### Files
 
 | File | Purpose |
 |---|---|
 | `pizza/index.html` | The whole site — CSS + JS inline, no build step |
-| `pizza/assets/hero.jpg` | Hero: pizza + wazwan trami |
-| `pizza/assets/wazwan.jpg` | Wazwan trami feature |
-| `pizza/assets/pizza-corn.jpg` | Corn & mushroom pizza |
-| `pizza/assets/pizza-chicken.jpg` | Chicken burst pizza |
-| `pizza/assets/kitchen.jpg` | Our story / wood-fired kitchen |
+| `pizza/assets/*.jpg` | 15 food photographs (dishes, trami, hero, kitchen) |
+| `pizza/screenshots/` | Desktop and mobile screenshots |
+
+Note: 10 dishes (some wazwan, all sides/drinks) still use line-art tiles instead of
+photography — the rest of the menu is photographed.
 
 ### Local preview
 
