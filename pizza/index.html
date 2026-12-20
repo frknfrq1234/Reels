@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pizza Wazwan — Wood-fired Pizzas &amp; Kashmiri Wazwan in Jammu</title>
+<meta name="description" content="Pizza Wazwan, Jammu — 48-hour dough, 400°C wood-fired oven, and authentic Kashmiri wazwan cooked by our waza. Order on WhatsApp: +91 97979 49420." />
+<meta name="theme-color" content="#15100c" />
+<meta property="og:title" content="Pizza Wazwan — Pizza meets Kashmiri Wazwan" />
+<meta property="og:description" content="Wood-fired pizzas and slow-cooked Kashmiri wazwan, delivered across Jammu. Order on WhatsApp." />
+<meta property="og:type" content="restaurant" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2315100c'/%3E%3Cpath d='M32 9l3 10 8-6-1 10 10-2-6 8 10 3-10 4 6 8-10-2 1 10-8-6-3 10-3-10-8 6 1-10-10 2 6-8-10-4 10-3-6-8 10 2-1-10 8 6z' fill='%23efa93d'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2315100c'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     PIZZA WAZWAN — design tokens
+     ============================================================ */
+  :root{
+    --ink:#15100c;
+    --ink-2:#1e1712;
+    --ink-3:#2a211a;
+    --cream:#f8f1e5;
+    --cream-2:#f1e5d2;
+    --sand:#e6d4b7;
+    --saffron:#efa93d;
+    --saffron-2:#f7ca74;
+    --chilli:#bd3b28;
+    --copper:#b97a45;
+    --gold:#d9a441;
+    --wa:#25d366;
+    --wa-dark:#128c4b;
+    --veg:#3f8f4a;
+    --nonveg:#b8382b;
+    --muted:#7c6b5b;
+    --line:rgba(21,16,12,.13);
+    --line-dark:rgba(248,241,229,.16);
+    --r:22px;
+    --shadow:0 24px 60px rgba(21,16,12,.14);
+    --shadow-sm:0 10px 24px rgba(21,16,12,.10);
+    --display:'Fraunces',Georgia,'Times New Roman',serif;
+    --body:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --ease:cubic-bezier(.22,.75,.25,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.no-scroll{overflow:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  input,textarea,select{font:inherit;color:inherit}
+  ::selection{background:var(--saffron);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--chilli);outline-offset:3px;border-radius:6px}
+
+  .wrap{width:min(1180px,92%);margin-inline:auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.6rem;
+    font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--chilli);
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.7}
+  .eyebrow--light{color:var(--saffron-2)}
+
+  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;letter-spacing:-.02em}
+  h1{font-size:clamp(2.7rem,5.6vw,4.9rem)}
+  h2{font-size:clamp(2rem,3.9vw,3.3rem)}
+  h3{font-size:1.18rem;line-height:1.25;letter-spacing:-.01em}
+  p{color:#4a3d31}
+  .lead{font-size:1.06rem;color:#574839;max-width:56ch}
+
+  /* ============================================================
+     Buttons
+     ============================================================ */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+    padding:.95rem 1.5rem;border-radius:999px;
+    font-weight:600;font-size:.96rem;line-height:1;letter-spacing:.005em;
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;
+    white-space:nowrap;
+  }
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn--primary{
+    background:linear-gradient(135deg,var(--saffron-2),var(--saffron) 55%,#e08f21);
+    color:#231708;box-shadow:0 14px 30px rgba(239,169,61,.34);
+  }
+  .btn--primary:hover{box-shadow:0 18px 38px rgba(239,169,61,.44)}
+  .btn--dark{background:var(--ink);color:var(--cream);box-shadow:var(--shadow-sm)}
+  .btn--ghost{background:rgba(255,255,255,.55);border:1px solid var(--line);color:var(--ink)}
+  .btn--ghost:hover{background:#fff}
+  .btn--wa{background:var(--wa);color:#06301b;box-shadow:0 12px 28px rgba(37,211,102,.32)}
+  .btn--wa:hover{background:#2ee274;box-shadow:0 16px 34px rgba(37,211,102,.42)}
+  .btn--sm{padding:.72rem 1.05rem;font-size:.86rem}
+  .btn--block{width:100%}
+
+  /* ============================================================
+     Top strip + header
+     ============================================================ */
+  .topbar{
+    background:var(--ink);color:var(--cream);
+    font-size:.8rem;letter-spacing:.02em;
+  }
+  .topbar .wrap{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    min-height:40px;padding-block:.35rem;flex-wrap:wrap;
+  }
+  .topbar p{color:rgba(248,241,229,.82);font-size:.8rem;display:flex;align-items:center;gap:.5rem}
+  .topbar .dot{width:6px;height:6px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 3px rgba(37,211,102,.18);flex:none}
+  .topbar .dot.closed{background:#e2705c;box-shadow:0 0 0 3px rgba(226,112,92,.18)}
+  .topbar a{display:inline-flex;align-items:center;gap:.4rem;color:var(--saffron-2);font-weight:600}
+  .topbar a:hover{color:#fff}
+
+  .site-head{
+    position:sticky;top:0;z-index:50;
+    background:rgba(248,241,229,.86);
+    backdrop-filter:blur(18px) saturate(1.4);
+    -webkit-backdrop-filter:blur(18px) saturate(1.4);
+    border-bottom:1px solid var(--line);
+  }
+  .site-head .wrap{
+    display:flex;align-items:center;justify-content:space-between;gap:1.2rem;
+    min-height:74px;padding-block:.55rem;
+  }
+  .brand{display:flex;align-items:center;gap:.7rem;flex:none}
+  .brand-mark{
+    width:44px;height:44px;border-radius:14px;flex:none;
+    background:radial-gradient(120% 120% at 25% 15%,#33251b,#15100c);
+    display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--shadow-sm);
+  }
+  .brand-mark svg{width:26px;height:26px;fill:var(--saffron)}
+  .brand-name{font-family:var(--display);font-size:1.24rem;font-weight:600;letter-spacing:-.02em;line-height:1.05;display:block}
+  .brand-sub{display:block;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-top:2px}
+
+  .nav{display:flex;align-items:center;gap:1.55rem}
+  .nav a{font-size:.9rem;font-weight:500;position:relative;padding-block:.35rem}
+  .nav a::after{
+    content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+    background:var(--saffron);border-radius:2px;transition:width .3s var(--ease);
+  }
+  .nav a:hover::after{width:100%}
+  .nav a.is-wazwan{color:var(--chilli);font-weight:600;display:inline-flex;align-items:center;gap:.3rem}
+  .nav a.is-wazwan::after{background:var(--chilli)}
+
+  .head-actions{display:flex;align-items:center;gap:.6rem;flex:none}
+  .cart-btn{
+    position:relative;display:inline-flex;align-items:center;gap:.6rem;
+    background:var(--ink);color:var(--cream);
+    padding:.7rem 1.1rem .7rem .95rem;border-radius:999px;font-weight:600;font-size:.9rem;
+    transition:transform .2s var(--ease),box-shadow .2s;
+    box-shadow:var(--shadow-sm);
+  }
+  .cart-btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(21,16,12,.22)}
+  .cart-btn svg{width:19px;height:19px}
+  .cart-btn .count{
+    min-width:22px;height:22px;padding:0 6px;border-radius:999px;
+    background:var(--saffron);color:#231708;font-size:.74rem;font-weight:700;
+    display:grid;place-items:center;line-height:1;
+  }
+  .cart-btn .count[data-empty="true"]{background:rgba(248,241,229,.18);color:var(--cream)}
+  .cart-btn .cart-word{display:none}
+  @media (min-width:1080px){.cart-btn .cart-word{display:inline}}
+
+  .burger{
+    display:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);
+    place-items:center;background:rgba(255,255,255,.5);
+  }
+  .burger span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);border-radius:2px}
+  .burger span::before{top:-6px}.burger span::after{top:6px}
+  .mobile-nav{
+    display:none;border-top:1px solid var(--line);background:rgba(248,241,229,.97);
+    padding:.6rem 0 1rem;
+  }
+  .mobile-nav a{display:block;padding:.7rem .2rem;font-weight:500;border-bottom:1px dashed var(--line)}
+  .mobile-nav a:last-child{border-bottom:0}
+  .site-head.nav-open .mobile-nav{display:block}
+
+  /* ============================================================
+     Hero
+     ============================================================ */
+  .hero{position:relative;overflow:hidden;padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2.6rem,5vw,4rem)}
+  .hero::before{
+    content:"";position:absolute;inset:auto -10% 30% 55%;height:620px;
+    background:radial-gradient(closest-side,rgba(239,169,61,.28),transparent 72%);
+    pointer-events:none;
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(2rem,5vw,4.2rem);align-items:center;position:relative}
+  .hero h1 em{font-style:italic;color:var(--chilli);position:relative;z-index:0;white-space:nowrap}
+  .hero h1 em::after{
+    content:"";position:absolute;left:2%;right:2%;bottom:.06em;height:.16em;
+    background:linear-gradient(90deg,rgba(239,169,61,.75),rgba(239,169,61,.15));
+    border-radius:99px;z-index:-1;
+  }
+  .hero-text .lead{margin-top:1.15rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+  .hero-stats{display:flex;align-items:center;gap:1.4rem;margin-top:2.1rem;flex-wrap:wrap}
+  .stat{display:flex;flex-direction:column;gap:.1rem}
+  .stat b{font-family:var(--display);font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
+  .stat span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .stat + .stat{padding-left:1.4rem;border-left:1px solid var(--line)}
+  .stat .stars{color:var(--saffron);letter-spacing:.05em;font-size:.85rem}
+
+  /* hero arch image */
+  .hero-art{position:relative}
+  .arch{
+    position:relative;border-radius:260px 260px 26px 26px;overflow:hidden;
+    aspect-ratio:4/5;max-height:600px;
+    box-shadow:0 40px 80px -30px rgba(21,16,12,.5);
+    border:1px solid rgba(21,16,12,.2);
+  }
+  .arch img{width:100%;height:100%;object-fit:cover}
+  .arch::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(21,16,12,.12),transparent 35%,rgba(21,16,12,.55));
+  }
+  .hero-chip{
+    position:absolute;z-index:2;background:rgba(248,241,229,.94);
+    border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(12px);
+    border-radius:16px;padding:.7rem .95rem;box-shadow:0 18px 40px rgba(21,16,12,.22);
+    display:flex;align-items:center;gap:.65rem;font-size:.78rem;
+  }
+  .hero-chip b{display:block;font-size:.88rem;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+  .hero-chip small{color:var(--muted);font-size:.72rem}
+  .hero-chip--rating{top:12%;left:-14px}
+  .hero-chip--open{bottom:14%;right:-10px}
+  .hero-chip .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(239,169,61,.18);color:#b8791f}
+  .hero-chip .ic svg{width:18px;height:18px;fill:currentColor}
+  .hero-chip--open .ic svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .hero-chip--open .ic{background:rgba(37,211,102,.16)}
+  .hero-leaf{
+    position:absolute;right:-46px;top:-34px;width:120px;height:120px;fill:var(--chilli);
+    opacity:.14;transform:rotate(18deg);pointer-events:none;
+  }
+
+  /* ============================================================
+     Marquee
+     ============================================================ */
+  .ticker{
+    background:var(--ink);color:var(--cream);overflow:hidden;
+    border-block:1px solid rgba(248,241,229,.1);padding-block:.75rem;
+    display:flex;user-select:none;
+  }
+  .ticker-track{display:flex;gap:2.6rem;align-items:center;flex:none;padding-right:2.6rem;animation:marquee 34s linear infinite}
+  .ticker span{display:inline-flex;align-items:center;gap:.8rem;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:rgba(248,241,229,.85)}
+  .ticker span::after{content:"✦";color:var(--saffron);font-size:.7rem;letter-spacing:0}
+  @keyframes marquee{to{transform:translateX(-100%)}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+  /* ============================================================
+     Sections
+     ============================================================ */
+  section{position:relative;scroll-margin-top:90px}
+  .section{padding:clamp(3.6rem,7vw,6.4rem) 0}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:2.4rem}
+  .section-head h2{margin-top:.6rem}
+  .section-head .lead{margin-top:.85rem;max-width:48ch}
+
+  /* ---- Menu filters ---- */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap}
+  .filter{
+    padding:.62rem 1.15rem;border-radius:999px;font-size:.86rem;font-weight:600;
+    border:1px solid var(--line);background:rgba(255,255,255,.55);color:#5b4b3c;
+    transition:all .22s var(--ease);display:inline-flex;align-items:center;gap:.4rem;
+  }
+  .filter:hover{background:#fff;border-color:rgba(21,16,12,.24)}
+  .filter[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink);box-shadow:var(--shadow-sm)}
+  .filter--wazwan[aria-pressed="true"]{background:linear-gradient(135deg,#c8892f,#8f4f22);border-color:#a05c25;color:#fff6e6;box-shadow:0 12px 26px rgba(160,92,37,.32)}
+  .filter .star{color:var(--gold);font-size:.8rem}
+
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1.25rem}
+
+  .dish{
+    background:#fffdf8;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    display:flex;flex-direction:column;
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s;
+    position:relative;
+  }
+  .dish:hover{transform:translateY(-5px);box-shadow:0 26px 46px -22px rgba(21,16,12,.45);border-color:rgba(21,16,12,.2)}
+  .dish-media{position:relative;aspect-ratio:16/11;overflow:hidden;display:grid;place-items:center;background:var(--cream-2)}
+  .dish-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+  .dish:hover .dish-media img{transform:scale(1.055)}
+  .dish-icon{display:grid;place-items:center;color:rgba(48,28,12,.62);transform:rotate(-5deg);transition:transform .35s var(--ease)}
+  .dish-icon svg{width:74px;height:74px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+  .dish:hover .dish-icon{transform:rotate(0) scale(1.06)}
+  .tone-a{background:radial-gradient(120% 120% at 22% 12%,#f9dfae,#eeb04d 52%,#c97a2b)}
+  .tone-b{background:radial-gradient(120% 120% at 22% 12%,#e7edc9,#a9c072 52%,#6d8c46)}
+  .tone-c{background:radial-gradient(120% 120% at 22% 12%,#f6c9ae,#dd7a52 52%,#a83f28)}
+  .tone-d{background:radial-gradient(120% 120% at 22% 12%,#f3d9c4,#cb9a6d 52%,#8f5c36)}
+  .tone-e{background:radial-gradient(120% 120% at 22% 12%,#f2e6c8,#d9bf82 52%,#a58a45)}
+  .tone-f{background:radial-gradient(120% 120% at 22% 12%,#e3d7ef,#b39ccc 52%,#7c639e)}
+
+  .dish-badge{
+    position:absolute;top:.7rem;right:.7rem;z-index:2;
+    background:rgba(21,16,12,.86);color:var(--saffron-2);
+    font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:.34rem .55rem;border-radius:6px;backdrop-filter:blur(6px);
+  }
+  .diet{
+    position:absolute;top:.7rem;left:.7rem;z-index:2;
+    width:20px;height:20px;border-radius:5px;background:#fff;
+    display:grid;place-items:center;border:1.5px solid var(--veg);
+  }
+  .diet i{width:8px;height:8px;border-radius:50%;background:var(--veg);display:block}
+  .diet--nonveg{border-color:var(--nonveg)}
+  .diet--nonveg i{background:var(--nonveg)}
+
+  .dish-body{padding:1rem 1.1rem 1.05rem;display:flex;flex-direction:column;flex:1;gap:.4rem}
+  .dish-body h3{font-size:1.1rem}
+  .dish-body p{font-size:.84rem;line-height:1.5;color:#6b5a4a;flex:1}
+  .dish-foot{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-top:.55rem}
+  .price{font-family:var(--display);font-size:1.02rem;font-weight:600;letter-spacing:-.01em}
+  .add-btn{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:var(--ink);color:var(--cream);border-radius:999px;
+    padding:.5rem .9rem;font-size:.8rem;font-weight:600;
+    transition:background .2s,transform .2s;
+  }
+  .add-btn:hover{background:#33261d;transform:translateY(-1px)}
+  .add-btn span{font-size:1rem;line-height:1;color:var(--saffron)}
+  .stepper{
+    display:inline-flex;align-items:center;gap:.1rem;background:var(--ink);border-radius:999px;padding:.2rem;
+  }
+  .stepper button{
+    width:26px;height:26px;border-radius:999px;display:grid;place-items:center;
+    color:var(--cream);font-size:1rem;line-height:1;transition:background .2s;
+  }
+  .stepper button:hover{background:rgba(248,241,229,.16)}
+  .stepper span{min-width:22px;text-align:center;font-size:.82rem;font-weight:700;color:var(--saffron-2);font-variant-numeric:tabular-nums}
+
+  /* ============================================================
+     WAZWAN feature band
+     ============================================================ */
+  .wazwan{
+    background:
+      radial-gradient(900px 460px at 82% 6%,rgba(217,164,65,.20),transparent 65%),
+      radial-gradient(700px 420px at 8% 90%,rgba(189,59,40,.22),transparent 65%),
+      var(--ink);
+    color:var(--cream);overflow:hidden;
+    padding:clamp(3.6rem,7vw,6.4rem) 0;
+    border-block:1px solid rgba(248,241,229,.08);
+  }
+  .wazwan::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 22l2 6 5-4-1 6 6-1-4 5 6 2-6 2 4 5-6-1 1 6-5-4-2 6-2-6-5 4 1-6-6 1 4-5-6-2 6-2-4-5 6 1-1-6 5 4z' fill='none' stroke='%23d9a441' stroke-width='.5' opacity='.25'/%3E%3C/svg%3E");
+  }
+  .wazwan .eyebrow{color:var(--saffron-2)}
+  .wazwan h2{color:#fff8ec}
+  .wazwan h2 em{font-style:italic;color:var(--saffron-2)}
+  .wazwan .lead{color:rgba(248,241,229,.76)}
+  .wazwan-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center;position:relative}
+  .wazwan-list{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+  .wazwan-list li{
+    display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:500;
+    padding:.5rem .8rem;border-radius:999px;
+    border:1px solid rgba(217,164,65,.32);background:rgba(217,164,65,.09);color:rgba(248,241,229,.9);
+  }
+  .wazwan-list li::before{content:"✦";color:var(--saffron);font-size:.65rem}
+
+  .trami-card{
+    position:relative;background:linear-gradient(180deg,rgba(248,241,229,.07),rgba(248,241,229,.03));
+    border:1px solid rgba(217,164,65,.28);border-radius:24px;padding:.7rem;
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.7);
+  }
+  .trami-media{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3}
+  .trami-media img{width:100%;height:100%;object-fit:cover}
+  .trami-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(21,16,12,.7))}
+  .ribbon{
+    position:absolute;top:.9rem;left:.9rem;z-index:2;
+    background:linear-gradient(135deg,#f7ca74,#c98a30);color:#2a1706;
+    font-size:.64rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    padding:.36rem .66rem;border-radius:5px;box-shadow:0 8px 18px rgba(0,0,0,.35);
+  }
+  .trami-price{
+    position:absolute;right:.9rem;bottom:.9rem;z-index:2;
+    font-family:var(--display);font-size:1.3rem;color:#fff;
+    text-shadow:0 2px 10px rgba(0,0,0,.6);
+  }
+  .trami-body{padding:.95rem 1rem 1.1rem}
+  .trami-body h3{color:#fff8ec;font-size:1.5rem}
+  .trami-body p{font-size:.85rem;color:rgba(248,241,229,.7);margin-top:.35rem}
+  .trami-body .dish-foot{margin-top:.9rem}
+  .trami-body .price{color:var(--saffron-2)}
+  .trami-body .serves{font-size:.76rem;letter-spacing:.04em;color:rgba(248,241,229,.6);text-transform:uppercase}
+  .trami-body .add-btn,.trami-body .stepper{background:rgba(217,164,65,.16);border:1px solid rgba(217,164,65,.4)}
+  .trami-body .add-btn:hover{background:rgba(217,164,65,.26)}
+
+  .wazwan-counter-head{display:flex;align-items:center;gap:.9rem;margin:3rem 0 1.2rem}
+  .wazwan-counter-head h3{font-size:1.35rem;color:#fff8ec}
+  .wazwan-counter-head .rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(217,164,65,.4),transparent)}
+  .wazwan-counter{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+  .dish--dark{background:rgba(248,241,229,.055);border-color:rgba(217,164,65,.22)}
+  .dish--dark:hover{background:rgba(248,241,229,.09);border-color:rgba(217,164,65,.4)}
+  .dish--dark .dish-body h3{color:#fff8ec}
+  .dish--dark .dish-body p{color:rgba(248,241,229,.62)}
+  .dish--dark .price{color:var(--saffron-2)}
+  .dish--dark .dish-media{aspect-ratio:16/9}
+  .dish--dark .dish-icon{color:rgba(248,241,229,.88)}
+  .dish--dark .dish-icon svg{width:52px;height:52px}
+
+  /* ============================================================
+     Feature strip
+     ============================================================ */
+  .features{background:var(--cream-2);border-bottom:1px solid rgba(21,16,12,.07)}
+  .features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;padding-block:2.6rem}
+  .feature{display:flex;gap:.85rem;align-items:flex-start}
+  .feature .ic{
+    width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
+    background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);color:#b8791f;
+  }
+  .feature .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .feature b{display:block;font-size:.92rem;font-weight:600;letter-spacing:-.01em}
+  .feature span{font-size:.8rem;color:var(--muted);line-height:1.45;display:block;margin-top:.1rem}
+
+  /* ============================================================
+     Story
+     ============================================================ */
+  .story .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .story-media{position:relative}
+  .story-media img{border-radius:24px;aspect-ratio:5/4;object-fit:cover;box-shadow:var(--shadow);width:100%}
+  .story-media .stamp{
+    position:absolute;right:-16px;bottom:-16px;width:104px;height:104px;border-radius:50%;
+    background:var(--saffron);color:#2a1706;display:grid;place-items:center;text-align:center;
+    font-size:.63rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.3;
+    box-shadow:0 18px 34px rgba(21,16,12,.24);border:3px solid var(--cream);
+  }
+  .story-copy h2{margin-top:.6rem}
+  .story-copy p{margin-top:1rem}
+  .story-points{list-style:none;margin-top:1.6rem;display:grid;gap:.7rem}
+  .story-points li{display:flex;gap:.7rem;align-items:flex-start;font-size:.9rem;color:#4a3d31}
+  .story-points li::before{
+    content:"";flex:none;width:18px;height:18px;border-radius:50%;margin-top:3px;
+    background:var(--saffron) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23231708' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat;
+  }
+
+  /* ============================================================
+     Visit / contact
+     ============================================================ */
+  .visit{background:var(--ink);color:var(--cream);overflow:hidden}
+  .visit::before{
+    content:"";position:absolute;inset:auto -5% -40% 40%;height:520px;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(239,169,61,.2),transparent 70%);
+  }
+  .visit .wrap{position:relative}
+  .visit-head{text-align:center;max-width:640px;margin:0 auto 2.6rem}
+  .visit-head h2{color:#fff8ec;margin-top:.6rem}
+  .visit-head p{color:rgba(248,241,229,.72);margin-top:.9rem}
+  .visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .visit-card{
+    border:1px solid rgba(248,241,229,.14);border-radius:20px;padding:1.5rem;
+    background:linear-gradient(180deg,rgba(248,241,229,.06),rgba(248,241,229,.02));
+    display:flex;flex-direction:column;gap:.55rem;transition:border-color .25s,transform .25s var(--ease);
+  }
+  .visit-card:hover{border-color:rgba(217,164,65,.45);transform:translateY(-3px)}
+  .visit-card .ic{margin-bottom:.2rem;color:var(--saffron-2)}
+  .visit-card .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .visit-card h3{font-size:1.05rem;color:#fff8ec}
+  .visit-card p,.visit-card a{font-size:.86rem;color:rgba(248,241,229,.72);line-height:1.55}
+  .visit-card a.phone{font-family:var(--display);font-size:1.35rem;color:var(--saffron-2);letter-spacing:-.01em;margin-top:.15rem}
+  .visit-card a.phone:hover{color:#fff}
+  .visit-cta{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:2.4rem}
+
+  footer{background:#0f0b08;color:rgba(248,241,229,.66);padding:2.8rem 0 2rem;border-top:1px solid rgba(248,241,229,.08)}
+  .foot-top{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+  .foot-brand{display:flex;align-items:center;gap:.7rem}
+  .foot-brand .brand-name{color:var(--cream)}
+  .foot-brand .brand-sub{color:rgba(248,241,229,.45)}
+  .foot-links{display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.86rem}
+  .foot-links a:hover{color:var(--saffron-2)}
+  .foot-bottom{
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;
+    margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(248,241,229,.08);
+    font-size:.76rem;color:rgba(248,241,229,.42);
+  }
+  .foot-bottom a{color:rgba(248,241,229,.7)}
+
+  /* ============================================================
+     Cart drawer
+     ============================================================ */
+  .scrim{
+    position:fixed;inset:0;z-index:70;background:rgba(14,9,6,.55);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    opacity:0;pointer-events:none;transition:opacity .35s var(--ease);
+  }
+  .scrim.open{opacity:1;pointer-events:auto}
+
+  .cart{
+    position:fixed;top:0;right:0;bottom:0;z-index:80;
+    width:min(440px,100%);display:flex;flex-direction:column;
+    background:var(--cream);
+    box-shadow:-30px 0 80px rgba(14,9,6,.35);
+    transform:translateX(103%);
+    transition:transform .42s var(--ease),visibility .42s;
+    visibility:hidden;
+  }
+  .cart.open{transform:none;visibility:visible}
+  .cart:focus{outline:none}
+  .cart-head{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:1.15rem 1.3rem;border-bottom:1px solid var(--line);flex:none;
+    background:rgba(248,241,229,.9);
+  }
+  .cart-head h2{font-size:1.4rem;display:flex;align-items:center;gap:.6rem}
+  @media (max-width:560px){.cart-head h2{font-size:1.22rem}}
+  .cart-head .cart-eyebrow{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.1rem}
+  .cart-count-pill{
+    font-family:var(--body);font-size:.72rem;font-weight:700;letter-spacing:0;
+    background:var(--saffron);color:#231708;border-radius:999px;padding:.16rem .5rem;min-width:22px;text-align:center;
+  }
+  .cart-close{
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    display:grid;place-items:center;background:#fff;transition:background .2s,transform .2s;flex:none;
+  }
+  .cart-close:hover{background:var(--cream-2);transform:rotate(90deg)}
+  .cart-close svg{width:16px;height:16px;stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linecap:round}
+
+  .cart-body{flex:1;overflow-y:auto;padding:1.1rem 1.3rem;overscroll-behavior:contain}
+  .cart-empty{text-align:center;padding:3rem 1rem;display:none}
+  .cart-empty.show{display:block}
+  .cart-empty .big{display:block;margin-bottom:.7rem;color:var(--saffron)}
+  .cart-empty .big svg{width:62px;height:62px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linejoin:round}
+  .cart-empty h3{font-size:1.15rem}
+  .cart-empty p{font-size:.88rem;color:var(--muted);margin-top:.4rem;max-width:28ch;margin-inline:auto}
+
+  .cart-line{
+    display:grid;grid-template-columns:54px 1fr auto;gap:.85rem;align-items:center;
+    padding:.8rem 0;border-bottom:1px dashed var(--line);animation:lineIn .3s var(--ease);
+  }
+  @keyframes lineIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .cart-thumb{
+    width:54px;height:54px;border-radius:12px;display:grid;place-items:center;font-size:1.5rem;
+    overflow:hidden;flex:none;
+  }
+  .cart-thumb img{width:100%;height:100%;object-fit:cover}
+  .cart-thumb svg{width:26px;height:26px;fill:none;stroke:rgba(48,28,12,.62);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .cart-line h4{font-size:.9rem;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .cart-line .unit{font-size:.76rem;color:var(--muted);margin-top:.1rem}
+  .cart-line .line-right{text-align:right}
+  .cart-line .line-total{font-weight:600;font-size:.9rem;font-variant-numeric:tabular-nums}
+  .cart-line .stepper{margin-top:.4rem;padding:.12rem}
+  .cart-line .stepper button{width:22px;height:22px;font-size:.9rem}
+  .cart-line .stepper span{font-size:.76rem;min-width:18px}
+  .remove-link{font-size:.7rem;color:var(--muted);text-decoration:underline;text-underline-offset:2px;margin-top:.35rem;display:inline-block}
+  .remove-link:hover{color:var(--chilli)}
+
+  .cart-foot{
+    flex:none;border-top:1px solid var(--line);padding:1.05rem 1.3rem 1.2rem;
+    background:#fffdf8;display:none;
+  }
+  .cart-foot.show{display:block}
+  .seg{
+    display:grid;grid-template-columns:1fr 1fr;gap:.3rem;background:var(--cream-2);
+    padding:.28rem;border-radius:12px;margin-bottom:.9rem;
+  }
+  .seg label{position:relative;display:block}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg span{
+    display:block;text-align:center;padding:.5rem;font-size:.82rem;font-weight:600;
+    border-radius:9px;color:#6b5a4a;transition:all .2s;cursor:pointer;
+  }
+  .seg input:checked + span{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(21,16,12,.12)}
+  .seg input:focus-visible + span{outline:2px solid var(--chilli);outline-offset:2px}
+
+  .fields{display:grid;gap:.55rem}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .field label{display:block;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:.25rem}
+  .field input,.field textarea{
+    width:100%;padding:.62rem .78rem;border-radius:10px;border:1px solid var(--line);
+    background:#fff;font-size:.88rem;transition:border-color .2s,box-shadow .2s;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:#a89785}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--saffron);box-shadow:0 0 0 3px rgba(239,169,61,.2)}
+  .field textarea{resize:none;min-height:54px}
+  .field.invalid input,.field.invalid textarea{border-color:var(--chilli);box-shadow:0 0 0 3px rgba(189,59,40,.13)}
+  .hide{display:none !important}
+
+  .totals{margin-top:.9rem;padding-top:.8rem;border-top:1px dashed var(--line);display:grid;gap:.3rem;font-size:.84rem}
+  .totals div{display:flex;justify-content:space-between;color:#6b5a4a;font-variant-numeric:tabular-nums}
+  .totals .grand{font-size:1rem;font-weight:700;color:var(--ink);margin-top:.2rem;padding-top:.45rem;border-top:1px solid var(--line)}
+  .free-tag{color:var(--veg);font-weight:600}
+  .form-error{
+    color:var(--chilli);font-size:.78rem;font-weight:500;margin-top:.55rem;
+    display:none;align-items:center;gap:.35rem;
+  }
+  .form-error.show{display:flex}
+  .cart-foot .btn--wa{margin-top:.8rem;padding-block:1rem}
+  .cart-note{font-size:.7rem;color:var(--muted);text-align:center;margin-top:.55rem;line-height:1.45}
+
+  /* ============================================================
+     Floating buttons + toast + mobile bar
+     ============================================================ */
+  .fab{
+    position:fixed;right:18px;bottom:20px;z-index:45;
+    width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+    background:var(--wa);color:#06301b;box-shadow:0 14px 32px rgba(18,140,75,.45);
+    transition:transform .25s var(--ease),box-shadow .25s;
+  }
+  .fab:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 18px 38px rgba(18,140,75,.55)}
+  .fab svg{width:29px;height:29px;fill:#06301b}
+  .fab::after{
+    content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,.35);
+    animation:pulse 2.6s ease-out infinite;
+  }
+  @keyframes pulse{0%{transform:scale(.92);opacity:.9}70%{transform:scale(1.22);opacity:0}100%{opacity:0}}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:100;
+    background:var(--ink);color:var(--cream);padding:.7rem 1.1rem;border-radius:999px;
+    font-size:.84rem;font-weight:500;box-shadow:0 18px 40px rgba(14,9,6,.4);
+    opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);
+    display:flex;align-items:center;gap:.5rem;max-width:92vw;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast .tick{color:var(--wa);font-weight:700}
+
+  .mobile-bar{
+    position:fixed;left:12px;right:84px;bottom:20px;z-index:44;
+    background:var(--ink);color:var(--cream);border-radius:999px;
+    padding:.55rem .6rem .55rem 1.1rem;
+    display:none;align-items:center;justify-content:space-between;gap:.8rem;
+    box-shadow:0 16px 38px rgba(14,9,6,.4);
+    transform:translateY(140%);transition:transform .35s var(--ease);
+  }
+  .mobile-bar.show{transform:none}
+  .mobile-bar .mb-info{font-size:.78rem;line-height:1.25;font-weight:500}
+  .mobile-bar .mb-info b{color:var(--saffron-2);font-size:.9rem}
+  .mobile-bar button{
+    background:var(--saffron);color:#231708;border-radius:999px;padding:.55rem .95rem;
+    font-size:.8rem;font-weight:700;flex:none;
+  }
+
+  /* ============================================================
+     Reveal animation
+     ============================================================ */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+    .fab::after{animation:none}
+    *{animation-duration:.001s !important}
+  }
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width:1020px){
+    .hero .wrap{grid-template-columns:1fr;gap:2.6rem}
+    .hero-art{max-width:440px;margin-inline:auto;width:100%}
+    .arch{max-height:520px}
+    .hero-chip--rating{left:2%}
+    .hero-chip--open{right:2%}
+    .features-grid{grid-template-columns:repeat(2,1fr);gap:1.2rem}
+    .wazwan-grid{grid-template-columns:1fr;gap:2.4rem}
+    .trami-card{max-width:560px}
+    .story .wrap{grid-template-columns:1fr;gap:2.4rem}
+    .visit-grid{grid-template-columns:1fr;gap:.8rem}
+    .visit-card{flex-direction:row;align-items:center;gap:1rem;flex-wrap:wrap}
+    .visit-card .ic{font-size:1.5rem;margin:0}
+    .visit-card > *{margin:0}
+    .visit-card .phone{margin-left:auto}
+  }
+  @media (max-width:860px){
+    .nav{display:none}
+    .burger{display:grid}
+    .head-actions > .btn--primary{display:none}
+    .site-head .wrap{min-height:66px}
+    .brand-mark{width:40px;height:40px;border-radius:12px}
+    .brand-name{font-size:1.12rem}
+    .section-head{align-items:flex-start;gap:1.2rem}
+    .filters{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:.2rem;scrollbar-width:none}
+    .filters::-webkit-scrollbar{display:none}
+    .filter{flex:none}
+    .mobile-bar{display:flex}
+    .foot-top{flex-direction:column;gap:1.5rem}
+  }
+  @media (max-width:560px){
+    .hero{padding-top:1.8rem}
+    .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem .6rem}
+    .stat + .stat{padding-left:0;border-left:0}
+    .stat b{font-size:1.08rem}
+    .stat span{font-size:.62rem}
+    .hero-chip{font-size:.72rem;padding:.55rem .7rem}
+    .hero-chip b{font-size:.8rem}
+    .hero-chip .ic{width:28px;height:28px;border-radius:8px;font-size:.9rem}
+    .menu-grid{grid-template-columns:1fr}
+    .dish-media{aspect-ratio:16/9}
+    .features-grid{grid-template-columns:1fr}
+    .row-2{grid-template-columns:1fr}
+    .field input,.field textarea{font-size:16px}
+    .cart{width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .cart-head{position:sticky;top:0;z-index:3;padding:.8rem 1.1rem;background:var(--cream)}
+    .cart-foot{padding:1rem 1.1rem max(1.4rem,env(safe-area-inset-bottom))}
+    .seg{margin-bottom:.7rem}
+    .fields{gap:.45rem}
+    .field textarea{min-height:46px}
+    .cart-body{overflow:visible;flex:none}
+    .cart-foot{padding-bottom:max(1.4rem,env(safe-area-inset-bottom))}
+    .cart-empty{padding:2rem 1rem}
+    .fab{width:52px;height:52px;bottom:16px;right:14px}
+    .mobile-bar{left:10px;right:76px;bottom:16px}
+    .trami-body h3{font-size:1.3rem}
+    .story-media .stamp{width:88px;height:88px;font-size:.55rem;right:-8px;bottom:-8px}
+    .foot-bottom{flex-direction:column;align-items:flex-start;gap:.4rem}
+    .topbar .wrap{justify-content:center;text-align:center;gap:.2rem}
+    .topbar p:nth-child(2){display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="wrap">
+    <p><span class="dot" id="openDot" aria-hidden="true"></span><span id="openText">Open today · 11:00 AM – 11:00 PM</span></p>
+    <p>Free delivery over ₹499 in Jammu · 100% halal kitchen</p>
+    <a href="tel:+919797949420" aria-label="Call Pizza Wazwan on +91 97979 49420">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.25 1z"/></svg>
+      +91 97979 49420
+    </a>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-head" id="siteHead">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Pizza Wazwan, home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M32 7l3.2 10.4 8.6-6.2-1.4 10.7 10.6-2.1-6.1 8.5 10.4 3.3-10.4 3.3 6.1 8.5-10.6-2.1 1.4 10.7-8.6-6.2L32 57l-3.2-10.4-8.6 6.2 1.4-10.7-10.6 2.1 6.1-8.5L7 32l10.4-3.3-6.1-8.5 10.6 2.1-1.4-10.7 8.6 6.2z"/><circle cx="32" cy="32" r="5.4" fill="#15100c"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">Pizza Wazwan</span>
+        <span class="brand-sub">Jammu · Est. 2019</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#wazwan" class="is-wazwan">Wazwan <span aria-hidden="true">★</span></a>
+      <a href="#story">Our story</a>
+      <a href="#visit">Visit us</a>
+    </nav>
+
+    <div class="head-actions">
+      <a class="btn btn--primary btn--sm" href="https://wa.me/919797949420?text=Hi%20Pizza%20Wazwan!%20I'd%20like%20to%20place%20an%20order." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.28-.1-.48-.15-.68.15s-.78.95-.95 1.15c-.17.2-.35.22-.65.07a8.2 8.2 0 01-2.4-1.49 9 9 0 01-1.66-2.07c-.17-.3-.02-.46.13-.61.15-.15.33-.38.5-.58.17-.2.22-.33.33-.53.1-.2.05-.38-.03-.53-.08-.15-.68-1.65-.93-2.25-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35zM12.05 21.8h-.01a9.8 9.8 0 01-4.99-1.37l-.36-.21-3.7.97.99-3.61-.23-.37a9.8 9.8 0 01-1.5-5.22c0-5.4 4.4-9.8 9.8-9.8a9.74 9.74 0 016.93 2.87 9.73 9.73 0 012.87 6.94c0 5.4-4.4 9.8-9.8 9.8zM20.5 3.49A11.72 11.72 0 0012.05.02C5.55.02.26 5.31.26 11.81c0 2.08.54 4.11 1.57 5.9L.16 23.98l6.42-1.68a11.76 11.76 0 005.47 1.39h.01c6.5 0 11.79-5.29 11.79-11.79 0-3.15-1.23-6.11-3.35-8.41z"/></svg>
+        <span class="cart-word">WhatsApp</span>
+      </a>
+      <button class="cart-btn" id="cartOpen" aria-label="Open cart" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.3l2.4 11.4a2 2 0 002 1.6h8.6a2 2 0 002-1.6L21.5 7H6"/></svg>
+        <span class="count" id="cartCount" data-empty="true">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span></button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <div class="wrap">
+      <a href="#menu">Menu</a>
+      <a href="#wazwan">Wazwan ★</a>
+      <a href="#story">Our story</a>
+      <a href="#visit">Visit us</a>
+      <a href="tel:+919797949420">Call +91 97979 49420</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text reveal">
+        <span class="eyebrow">Wood-fired · Jammu</span>
+        <h1 style="margin-top:.7rem">Pizza, with a little <em>Wazwan</em> soul.</h1>
+        <p class="lead">Hand-stretched dough, 48-hour fermentation and a 400°C oven — served next to the slow-cooked wazwan of Kashmir, still made in copper pots by our waza.</p>
+        <div class="hero-cta">
+          <a class="btn btn--primary" href="https://wa.me/919797949420?text=Hi%20Pizza%20Wazwan!%20I'd%20like%20to%20place%20an%20order." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.28-.1-.48-.15-.68.15s-.78.95-.95 1.15c-.17.2-.35.22-.65.07a8.2 8.2 0 01-2.4-1.49 9 9 0 01-1.66-2.07c-.17-.3-.02-.46.13-.61.15-.15.33-.38.5-.58.17-.2.22-.33.33-.53.1-.2.05-.38-.03-.53-.08-.15-.68-1.65-.93-2.25-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35zM12.05 21.8h-.01a9.8 9.8 0 01-4.99-1.37l-.36-.21-3.7.97.99-3.61-.23-.37a9.8 9.8 0 01-1.5-5.22c0-5.4 4.4-9.8 9.8-9.8a9.74 9.74 0 016.93 2.87 9.73 9.73 0 012.87 6.94c0 5.4-4.4 9.8-9.8 9.8zM20.5 3.49A11.72 11.72 0 0012.05.02C5.55.02.26 5.31.26 11.81c0 2.08.54 4.11 1.57 5.9L.16 23.98l6.42-1.68a11.76 11.76 0 005.47 1.39h.01c6.5 0 11.79-5.29 11.79-11.79 0-3.15-1.23-6.11-3.35-8.41z"/></svg>
+            Order on WhatsApp
+          </a>
+          <a class="btn btn--ghost" href="#menu">
+            See the menu
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <b><span class="stars" aria-hidden="true">★★★★★</span> 4.8</b>
+            <span>1,200+ reviews</span>
+          </div>
+          <div class="stat"><b>25–30 min</b><span>Delivery in Jammu</span></div>
+          <div class="stat"><b>100% Halal</b><span>Fresh dough daily</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art reveal">
+        <svg class="hero-leaf" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7l3.2 10.4 8.6-6.2-1.4 10.7 10.6-2.1-6.1 8.5 10.4 3.3-10.4 3.3 6.1 8.5-10.6-2.1 1.4 10.7-8.6-6.2L32 57l-3.2-10.4-8.6 6.2 1.4-10.7-10.6 2.1 6.1-8.5L7 32l10.4-3.3-6.1-8.5 10.6 2.1-1.4-10.7 8.6 6.2z"/></svg>
+        <div class="arch">
+          <img src="assets/hero.jpg" alt="Wood-fired pizza served beside a copper Kashmiri wazwan trami" width="1000" height="1250" />
+        </div>
+        <div class="hero-chip hero-chip--rating">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.3 6.3L12 16.8l-5.8 3.2 1.3-6.3L2.8 9.3l6.4-.8z"/></svg></span>
+          <span><b>Jammu's favourite</b><small>Pizza + wazwan, one roof</small></span>
+        </div>
+        <div class="hero-chip hero-chip--open">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c.4 2.6 1.6 3.9 3 5.4A7 7 0 0118.4 12a6.4 6.4 0 11-12.8 0c0-2.4 1-4.2 2.4-5.8.1 2 .8 3 1.8 3.5-.4-3.1.9-5.8 3.2-7.7z"/></svg></span>
+          <span><b>Wazwan Trami · ₹1,299</b><small>Slow-cooked, made for two</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>48-hour dough</span><span>400°C wood-fired oven</span><span>Authentic Kashmiri wazwan</span><span>Halal kitchen</span><span>Free delivery over ₹499</span><span>Saffron kahwa</span>
+    </div>
+    <div class="ticker-track">
+      <span>48-hour dough</span><span>400°C wood-fired oven</span><span>Authentic Kashmiri wazwan</span><span>Halal kitchen</span><span>Free delivery over ₹499</span><span>Saffron kahwa</span>
+    </div>
+  </div>
+
+  <!-- ================= MENU ================= -->
+  <section class="section" id="menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">The menu</span>
+          <h2>From the oven &amp; the copper pot</h2>
+          <p class="lead">Tap <strong>Add</strong> on anything you like — your cart stays with you, and the whole order goes to us on WhatsApp.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter the menu">
+          <button class="filter" data-filter="all" aria-pressed="true">Everything</button>
+          <button class="filter" data-filter="pizza" aria-pressed="false">Pizzas</button>
+          <button class="filter filter--wazwan" data-filter="wazwan" aria-pressed="false">Wazwan <span class="star" aria-hidden="true">★</span></button>
+          <button class="filter" data-filter="sides" aria-pressed="false">Sides &amp; drinks</button>
+        </div>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= WAZWAN HIGHLIGHT ================= -->
+  <section class="wazwan" id="wazwan">
+    <div class="wrap">
+      <div class="wazwan-grid">
+        <div class="reveal">
+          <span class="eyebrow eyebrow--light">कश्मीरी वाज़वान · The Kashmiri table</span>
+          <h2 style="margin-top:.7rem">Wazwan — our pride, <em>cooked the old way.</em></h2>
+          <p class="lead" style="margin-top:1rem">In Kashmir, a meal is a ceremony. Our waza simmers rogan josh for hours, hand-pounds rista, and finishes with gushtaba — exactly as it has been done for generations. Served on a copper trami, meant to be shared.</p>
+          <ul class="wazwan-list">
+            <li>7 hours, slow-cooked</li>
+            <li>Copper pots only</li>
+            <li>Saffron from Pampore</li>
+            <li>100% halal</li>
+            <li>Waza-cooked, not chef-shortcut</li>
+          </ul>
+          <p style="margin-top:1.3rem;font-size:.88rem;color:rgba(248,241,229,.62)">Prefer your wazwan at home? The full trami travels hot and sealed — call ahead for larger gatherings.</p>
+        </div>
+
+        <div class="trami-card reveal">
+          <div class="trami-media">
+            <span class="ribbon">Kashmir's pride</span>
+            <img src="assets/wazwan.jpg" alt="Copper trami of Kashmiri wazwan with rice, rogan josh, rista, gushtaba and kabab" width="1200" height="900" loading="lazy" />
+            <span class="trami-price">₹1,299</span>
+          </div>
+          <div class="trami-body">
+            <h3>Wazwan Trami <span style="font-size:.8rem;font-family:var(--body);font-weight:400;opacity:.6">· for two</span></h3>
+            <p>Rice, rogan josh, rista, gushtaba, tabak maaz, seekh kabab &amp; nadru monje — served the traditional way, on one trami.</p>
+            <div class="dish-foot">
+              <span class="serves">Serves 2–3 · copper trami</span>
+              <span data-slot="trami"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wazwan-counter-head reveal">
+        <h3>The wazwan counter</h3>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="wazwan-counter" id="wazwanCounter"></div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features">
+    <div class="wrap features-grid">
+      <div class="feature reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c.4 2.6 1.6 3.9 3 5.4A7 7 0 0118.4 12a6.4 6.4 0 11-12.8 0c0-2.4 1-4.2 2.4-5.8.1 2 .8 3 1.8 3.5-.4-3.1.9-5.8 3.2-7.7z"/></svg></span><div><b>Wood-fired, not conveyor</b><span>Charred crust, 90 seconds at 400°C.</span></div></div>
+      <div class="feature reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v3.4A5.6 5.6 0 0114.4 19H9.6A5.6 5.6 0 014 13.4V10z"/><path d="M2.4 10h2M19.6 10h2"/><path d="M9 6.6c0-1 .8-1.3.8-2.3M13.6 6.6c0-1 .8-1.3.8-2.3"/></svg></span><div><b>A real waza in the kitchen</b><span>Kashmiri wazwan, cooked in copper.</span></div></div>
+      <div class="feature reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.1 10.1a2 2 0 01-2 1.9H8.1a2 2 0 01-2-1.9L5 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg></span><div><b>Hot in 25–30 minutes</b><span>Across Jammu city. Free over ₹499.</span></div></div>
+      <div class="feature reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9h11v4.6a5 5 0 01-5 5h-1a5 5 0 01-5-5V9z"/><path d="M15.6 10h1.7a2.6 2.6 0 010 5.2h-1.7"/><path d="M7.9 3.6v2.2M11.8 3.6v2.2"/></svg></span><div><b>Kahwa on the house</b><span>Saffron kahwa with every trami.</span></div></div>
+    </div>
+  </section>
+
+  <!-- ================= STORY ================= -->
+  <section class="section story" id="story">
+    <div class="wrap">
+      <div class="story-media reveal">
+        <img src="assets/kitchen.jpg" alt="Chef sliding a pizza into a wood-fired oven beside copper wazwan pots" width="1200" height="960" loading="lazy" />
+        <span class="stamp">Waza<br/>+<br/>Pizzaiolo</span>
+      </div>
+      <div class="story-copy reveal">
+        <span class="eyebrow">Our story</span>
+        <h2>Two kitchens. One table.</h2>
+        <p>Pizza Wazwan began as a small Channi Himmat shop with two obsessions: a dough that rests for 48 hours, and the wazwan our grandfathers cooked for weddings. Everyone said pick one. We lit the oven and the copper pot on the same morning.</p>
+        <ul class="story-points">
+          <li>Dough fermented 48 hours — light, blistered, digestible.</li>
+          <li>Every wazwan dish cooked in copper, never pressure-cooked.</li>
+          <li>Saffron, fennel and Kashmiri chilli sourced from local growers.</li>
+          <li>Family-run since 2019 — the same waza, every single day.</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn--dark" href="tel:+919797949420">Call +91 97979 49420</a>
+          <a class="btn btn--ghost" href="#menu">Browse the menu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISIT ================= -->
+  <section class="section visit" id="visit">
+    <div class="wrap">
+      <div class="visit-head reveal">
+        <span class="eyebrow eyebrow--light">Visit · call · order</span>
+        <h2>Find us in Jammu</h2>
+        <p>Dine in under the chinar lights, take away, or send the order straight to our WhatsApp — we confirm within a minute.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-card reveal">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.25 1z"/></svg></span>
+          <div>
+            <h3>Call or WhatsApp</h3>
+            <a class="phone" href="tel:+919797949420">+91 97979 49420</a>
+            <p style="margin-top:.2rem">Same number for delivery &amp; catering.</p>
+          </div>
+        </div>
+        <div class="visit-card reveal">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.4V12l3.1 1.9"/></svg></span>
+          <div>
+            <h3>Opening hours</h3>
+            <p>Every day · 11:00 AM – 11:00 PM<br/>Wazwan trami: please order 1 hour ahead.</p>
+          </div>
+        </div>
+        <div class="visit-card reveal">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.8 6.5-10.5a6.5 6.5 0 10-13 0C5.5 15.2 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.4"/></svg></span>
+          <div>
+            <h3>Find us</h3>
+            <p>Shop 4, Channi Himmat Chowk,<br/>Jammu, J&amp;K 180015</p>
+          </div>
+        </div>
+      </div>
+      <div class="visit-cta reveal">
+        <a class="btn btn--primary" href="https://wa.me/919797949420?text=Hi%20Pizza%20Wazwan!%20I'd%20like%20to%20place%20an%20order." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.28-.1-.48-.15-.68.15s-.78.95-.95 1.15c-.17.2-.35.22-.65.07a8.2 8.2 0 01-2.4-1.49 9 9 0 01-1.66-2.07c-.17-.3-.02-.46.13-.61.15-.15.33-.38.5-.58.17-.2.22-.33.33-.53.1-.2.05-.38-.03-.53-.08-.15-.68-1.65-.93-2.25-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35zM12.05 21.8h-.01a9.8 9.8 0 01-4.99-1.37l-.36-.21-3.7.97.99-3.61-.23-.37a9.8 9.8 0 01-1.5-5.22c0-5.4 4.4-9.8 9.8-9.8a9.74 9.74 0 016.93 2.87 9.73 9.73 0 012.87 6.94c0 5.4-4.4 9.8-9.8 9.8zM20.5 3.49A11.72 11.72 0 0012.05.02C5.55.02.26 5.31.26 11.81c0 2.08.54 4.11 1.57 5.9L.16 23.98l6.42-1.68a11.76 11.76 0 005.47 1.39h.01c6.5 0 11.79-5.29 11.79-11.79 0-3.15-1.23-6.11-3.35-8.41z"/></svg>
+          Order on WhatsApp
+        </a>
+        <a class="btn btn--ghost" style="background:rgba(248,241,229,.08);color:var(--cream);border-color:rgba(248,241,229,.25)" href="tel:+919797949420">Call the outlet</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" style="width:26px;height:26px;fill:var(--saffron)"><path d="M32 7l3.2 10.4 8.6-6.2-1.4 10.7 10.6-2.1-6.1 8.5 10.4 3.3-10.4 3.3 6.1 8.5-10.6-2.1 1.4 10.7-8.6-6.2L32 57l-3.2-10.4-8.6 6.2 1.4-10.7-10.6 2.1 6.1-8.5L7 32l10.4-3.3-6.1-8.5 10.6 2.1-1.4-10.7 8.6 6.2z"/></svg>
+          </span>
+          <span>
+            <span class="brand-name">Pizza Wazwan</span>
+            <span class="brand-sub">Wood-fired · Kashmiri · Jammu</span>
+          </span>
+        </div>
+        <p style="font-size:.84rem;color:rgba(248,241,229,.55);margin-top:1rem;max-width:34ch">48-hour dough, a 400°C oven and wazwan in copper pots. Channi Himmat, Jammu.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#menu">Menu</a>
+        <a href="#wazwan">Wazwan</a>
+        <a href="#story">Our story</a>
+        <a href="#visit">Visit us</a>
+        <a href="tel:+919797949420">+91 97979 49420</a>
+        <a href="https://wa.me/919797949420" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2025</span> Pizza Wazwan, Jammu. All rights reserved.</span>
+      <span>Prices in ₹, inclusive of taxes · Delivery ₹40, free over ₹499</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= FLOATING WHATSAPP ================= -->
+<a class="fab" href="https://wa.me/919797949420?text=Hi%20Pizza%20Wazwan!%20I'd%20like%20to%20place%20an%20order." target="_blank" rel="noopener" aria-label="Chat with Pizza Wazwan on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.28-.1-.48-.15-.68.15s-.78.95-.95 1.15c-.17.2-.35.22-.65.07a8.2 8.2 0 01-2.4-1.49 9 9 0 01-1.66-2.07c-.17-.3-.02-.46.13-.61.15-.15.33-.38.5-.58.17-.2.22-.33.33-.53.1-.2.05-.38-.03-.53-.08-.15-.68-1.65-.93-2.25-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35zM12.05 21.8h-.01a9.8 9.8 0 01-4.99-1.37l-.36-.21-3.7.97.99-3.61-.23-.37a9.8 9.8 0 01-1.5-5.22c0-5.4 4.4-9.8 9.8-9.8a9.74 9.74 0 016.93 2.87 9.73 9.73 0 012.87 6.94c0 5.4-4.4 9.8-9.8 9.8zM20.5 3.49A11.72 11.72 0 0012.05.02C5.55.02.26 5.31.26 11.81c0 2.08.54 4.11 1.57 5.9L.16 23.98l6.42-1.68a11.76 11.76 0 005.47 1.39h.01c6.5 0 11.79-5.29 11.79-11.79 0-3.15-1.23-6.11-3.35-8.41z"/></svg>
+</a>
+
+<!-- ================= MOBILE CART BAR ================= -->
+<div class="mobile-bar" id="mobileBar">
+  <span class="mb-info"><span id="mbCount">0 items</span> · <b id="mbTotal">₹0</b></span>
+  <button type="button" id="mbOpen">View cart</button>
+</div>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" tabindex="-1">
+  <div class="cart-head">
+    <div>
+      <p class="cart-eyebrow">Your order</p>
+      <h2 id="cartTitle">Cart <span class="cart-count-pill" id="cartCountPill">0</span></h2>
+    </div>
+    <button class="cart-close" id="cartClose" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty" id="cartEmpty">
+      <span class="big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2l8.2 16.4a1 1 0 01-1.2 1.4L12 19.4l-7 1.6a1 1 0 01-1.2-1.4L12 3.2z"/><circle cx="11" cy="9.4" r=".85"/><circle cx="13.4" cy="13.6" r=".85"/></svg></span>
+      <h3>Your cart is empty</h3>
+      <p>Add a pizza or a wazwan dish, then send the whole order to us on WhatsApp.</p>
+      <button class="btn btn--dark btn--sm" id="emptyBrowse" style="margin-top:1rem">Browse the menu</button>
+    </div>
+    <div id="cartLines"></div>
+  </div>
+
+  <form class="cart-foot" id="orderForm" novalidate>
+    <div class="seg" role="radiogroup" aria-label="Order type">
+      <label><input type="radio" name="orderType" value="delivery" checked /><span>Delivery</span></label>
+      <label><input type="radio" name="orderType" value="pickup" /><span>Pickup</span></label>
+    </div>
+
+    <div class="fields">
+      <div class="row-2">
+        <div class="field" id="fName">
+          <label for="cName">Name</label>
+          <input id="cName" name="name" type="text" autocomplete="name" placeholder="Your name" />
+        </div>
+        <div class="field" id="fPhone">
+          <label for="cPhone">Phone</label>
+          <input id="cPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit number" />
+        </div>
+      </div>
+      <div class="field" id="fAddress">
+        <label for="cAddress">Delivery address</label>
+        <textarea id="cAddress" name="address" rows="2" placeholder="House, street, area, landmark"></textarea>
+      </div>
+      <div class="field">
+        <label for="cNote">Note for the kitchen (optional)</label>
+        <input id="cNote" name="note" type="text" placeholder="Less spicy, extra cheese…" />
+      </div>
+    </div>
+
+    <div class="totals">
+      <div><span>Subtotal</span><span id="tSub">₹0</span></div>
+      <div><span id="feeLabel">Delivery</span><span id="tFee">₹0</span></div>
+      <div class="grand"><span>Total</span><span id="tGrand">₹0</span></div>
+    </div>
+
+    <div class="form-error" id="formError" role="alert"></div>
+
+    <a class="btn btn--wa btn--block" id="waOrder" href="https://wa.me/919797949420" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.28-.1-.48-.15-.68.15s-.78.95-.95 1.15c-.17.2-.35.22-.65.07a8.2 8.2 0 01-2.4-1.49 9 9 0 01-1.66-2.07c-.17-.3-.02-.46.13-.61.15-.15.33-.38.5-.58.17-.2.22-.33.33-.53.1-.2.05-.38-.03-.53-.08-.15-.68-1.65-.93-2.25-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35zM12.05 21.8h-.01a9.8 9.8 0 01-4.99-1.37l-.36-.21-3.7.97.99-3.61-.23-.37a9.8 9.8 0 01-1.5-5.22c0-5.4 4.4-9.8 9.8-9.8a9.74 9.74 0 016.93 2.87 9.73 9.73 0 012.87 6.94c0 5.4-4.4 9.8-9.8 9.8zM20.5 3.49A11.72 11.72 0 0012.05.02C5.55.02.26 5.31.26 11.81c0 2.08.54 4.11 1.57 5.9L.16 23.98l6.42-1.68a11.76 11.76 0 005.47 1.39h.01c6.5 0 11.79-5.29 11.79-11.79 0-3.15-1.23-6.11-3.35-8.41z"/></svg>
+      Order on WhatsApp
+    </a>
+    <p class="cart-note">Opens WhatsApp with your order written out — just press send. No payment online.</p>
+  </form>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="tick">✓</span><span id="toastMsg">Added to cart</span></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Config
+     ============================================================ */
+  var PHONE = '919797949420';
+  var PHONE_LABEL = '+91 97979 49420';
+  var DELIVERY_FEE = 40;
+  var FREE_OVER = 499;
+  var STORE_CART = 'pwz_cart_v1';
+  var STORE_INFO = 'pwz_info_v1';
+
+  /* ============================================================
+     Menu data
+     ============================================================ */
+  /* Line icons used on photo-less cards and in the UI */
+  var ICONS = {
+    slice: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l8.2 16.4a1 1 0 01-1.2 1.4L12 19.4l-7 1.6a1 1 0 01-1.2-1.4L12 3.2z"/><circle cx="11" cy="9.4" r=".85"/><circle cx="13.4" cy="13.6" r=".85"/></svg>',
+    pot: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v3.4A5.6 5.6 0 0114.4 19H9.6A5.6 5.6 0 014 13.4V10z"/><path d="M2.4 10h2M19.6 10h2"/><path d="M9 6.6c0-1 .8-1.3.8-2.3M13.6 6.6c0-1 .8-1.3.8-2.3"/></svg>',
+    cup: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9h11v4.6a5 5 0 01-5 5h-1a5 5 0 01-5-5V9z"/><path d="M15.6 10h1.7a2.6 2.6 0 010 5.2h-1.7"/><path d="M7.9 3.6v2.2M11.8 3.6v2.2"/></svg>',
+    glass: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.6h10l-1.3 15.1a2 2 0 01-2 1.9h-3.4a2 2 0 01-2-1.9L7 3.6z"/><path d="M7.7 9h8.6"/></svg>',
+    bread: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 12c0-3.4 3.9-6.1 8.6-6.1s8.6 2.7 8.6 6.1-3.9 6.1-8.6 6.1S3.4 15.4 3.4 12z"/><path d="M8.1 8.4l1.6 7.2M12 7.8v8.2M15.9 8.4L14.3 15.6"/></svg>',
+    fries: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 9.6h12.8L17 20H7L5.6 9.6z"/><path d="M8.6 9.6L8 4M12 9.6V3.4M15.4 9.6L16 4.4"/></svg>',
+    dip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 11.2h17.2l-2 6.3a2 2 0 01-1.9 1.4H7.3a2 2 0 01-1.9-1.4l-2-6.3z"/><path d="M8 11.2c0-2.2 1.8-4 4-4s4 1.8 4 4"/></svg>',
+    dessert: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10.6h14l-1.2 8.1a1.6 1.6 0 01-1.6 1.3H7.8a1.6 1.6 0 01-1.6-1.3L5 10.6z"/><path d="M5 10.6a7 7 0 0114 0"/><circle cx="12" cy="6.4" r="1.3"/></svg>',
+    leaf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4c0 9-5.5 14-12 14H4C4 10 10 6 16 6c1.4 0 2.7.3 4 1z"/><path d="M4 20L14 10"/></svg>'
+  };
+
+  var MENU = [
+    /* ---------- PIZZAS ---------- */
+    { id:'margherita', name:'Margherita Classica', cat:'pizza', diet:'veg', price:199, img:'assets/margherita.jpg', badge:'Classic',
+      desc:'San Marzano tomato, fior di latte, basil — the one that starts it all. 8".' },
+    { id:'corn', name:'Corn & Mushroom Pizza', cat:'pizza', diet:'veg', price:279, img:'assets/pizza-corn.jpg', badge:'Bestseller',
+      desc:'Sweet corn, sautéed mushrooms, mozzarella, oregano. 8".' },
+    { id:'mushroom', name:'Wild Mushroom & Truffle', cat:'pizza', diet:'veg', price:329, img:'assets/mushroom.jpg', badge:"Chef's pick",
+      desc:'Button & oyster mushrooms, truffle oil, parmesan, rocket. 8".' },
+    { id:'chicken-burst', name:'Chicken Burst Pizza', cat:'pizza', diet:'nonveg', price:399, img:'assets/pizza-chicken.jpg', badge:'Bestseller',
+      desc:'Cheese-burst crust, tandoori chicken, red onion, capsicum, mint drizzle. 8".' },
+    { id:'paneer-tikka', name:'Paneer Tikka Pizza', cat:'pizza', diet:'veg', price:349, img:'assets/paneer-tikka.jpg',
+      desc:'Smoked paneer, tikka masala, onion, coriander, mint mayo. 8".' },
+    { id:'wazwan-pizza', name:'Wazwan Special Pizza', cat:'pizza', diet:'nonveg', price:469, img:'assets/wazwan-pizza.jpg', badge:'House signature',
+      desc:'Slow-cooked rogan josh shreds, saffron onion, mint chutney, Kashmiri chilli oil. 10".' },
+    { id:'peri-veg', name:'Peri Peri Veg Supreme', cat:'pizza', diet:'veg', price:369, img:'assets/peri-veg.jpg',
+      desc:'Peppers, olives, corn, jalapeño, peri peri dust. 8".' },
+    { id:'chicken-tikka', name:'Chicken Tikka Pizza', cat:'pizza', diet:'nonveg', price:379, img:'assets/chicken-tikka.jpg',
+      desc:'Char-grilled tikka, onion, capsicum, mozzarella, mint. 8".' },
+
+    /* ---------- WAZWAN ---------- */
+    { id:'trami', name:'Wazwan Trami (for two)', cat:'wazwan', diet:'nonveg', price:1299, img:'assets/wazwan.jpg', badge:"Kashmir's pride",
+      desc:'Rice, rogan josh, rista, gushtaba, tabak maaz, seekh kabab & nadru monje on one copper trami.' },
+    { id:'rogan-josh', name:'Rogan Josh', cat:'wazwan', diet:'nonveg', price:449, img:'assets/rogan-josh.jpg',
+      desc:'Lamb slow-cooked with Kashmiri chilli, fennel and dry ginger. Deep, red, unhurried.' },
+    { id:'rista', name:'Rista', cat:'wazwan', diet:'nonveg', price:399, img:'assets/rista.jpg',
+      desc:'Hand-pounded mutton meatballs simmered in a saffron-tinted red gravy.' },
+    { id:'gushtaba', name:'Gushtaba', cat:'wazwan', diet:'nonveg', price:429, img:'assets/gushtaba.jpg',
+      desc:'The finale of a wazwan — pounded mutton in a mild yogurt and cardamom gravy.' },
+    { id:'tabak-maaz', name:'Tabak Maaz', cat:'wazwan', diet:'nonveg', price:399, img:'assets/tabak-maaz.jpg',
+      desc:'Twice-cooked lamb ribs, crisp outside, melting inside. With a pinch of Kashmiri salt.' },
+    { id:'seekh-kabab', name:'Seekh Kabab', cat:'wazwan', diet:'nonveg', price:299, icon:'pot', tone:'tone-c',
+      desc:'Charcoal-grilled minced lamb, garlic, green chilli. Smoky, never dry.' },
+    { id:'yakhni', name:'Mutton Yakhni', cat:'wazwan', diet:'nonveg', price:429, icon:'pot', tone:'tone-e',
+      desc:'Yogurt, fennel and cardamom — the gentlest dish on the wazwan table.' },
+    { id:'nadru-monje', name:'Nadru Monje', cat:'wazwan', diet:'veg', price:249, icon:'leaf', tone:'tone-b',
+      desc:'Lotus-stem fritters, Kashmiri-style — crisp, lightly spiced, addictive.' },
+    { id:'dum-aloo', name:'Kashmiri Dum Aloo', cat:'wazwan', diet:'veg', price:229, icon:'pot', tone:'tone-a',
+      desc:'Baby potatoes in a fennel-yogurt gravy, finished with dried mint.' },
+
+    /* ---------- SIDES & DRINKS ---------- */
+    { id:'garlic-bread', name:'Garlic Bread', cat:'sides', diet:'veg', price:139, icon:'bread', tone:'tone-e',
+      desc:'Wood-fired, butter-garlic, parsley, a little parmesan.' },
+    { id:'peri-fries', name:'Peri Peri Fries', cat:'sides', diet:'veg', price:149, icon:'fries', tone:'tone-a',
+      desc:'Crisp fries, peri peri dust, garlic aioli on the side.' },
+    { id:'cheesy-dip', name:'Cheesy Dip', cat:'sides', diet:'veg', price:59, icon:'dip', tone:'tone-e',
+      desc:'Warm cheese sauce — for crusts, fries and everything else.' },
+    { id:'kahwa', name:'Saffron Kahwa', cat:'sides', diet:'veg', price:99, icon:'cup', tone:'tone-d', badge:'Kashmiri',
+      desc:'Green tea with saffron, almond and cinnamon. Served in a samovar.' },
+    { id:'phirni', name:'Kashmiri Phirni', cat:'sides', diet:'veg', price:119, icon:'dessert', tone:'tone-e',
+      desc:'Slow-cooked rice pudding, cardamom, pistachio, rose.' },
+    { id:'coke', name:'Soft Drink', cat:'sides', diet:'veg', price:60, icon:'glass', tone:'tone-f',
+      desc:'Chilled cola / lemonade, 300 ml.' }
+  ];
+
+  var BY_ID = {};
+  MENU.forEach(function (item) { BY_ID[item.id] = item; });
+
+  /* ============================================================
+     Tiny helpers
+     ============================================================ */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function rupees(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+
+  /* ============================================================
+     Cart state
+     ============================================================ */
+  var cart = loadCart();
+
+  function loadCart() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(STORE_CART) || '{}');
+      var clean = {};
+      Object.keys(raw).forEach(function (id) {
+        var q = parseInt(raw[id], 10);
+        if (BY_ID[id] && q > 0) clean[id] = Math.min(q, 30);
+      });
+      return clean;
+    } catch (e) { return {}; }
+  }
+
+  function saveCart() {
+    try { localStorage.setItem(STORE_CART, JSON.stringify(cart)); } catch (e) {}
+  }
+
+  function cartIds() {
+    return Object.keys(cart).filter(function (id) { return cart[id] > 0; });
+  }
+
+  function cartCount() {
+    return cartIds().reduce(function (sum, id) { return sum + cart[id]; }, 0);
+  }
+
+  function subtotal() {
+    return cartIds().reduce(function (sum, id) { return sum + BY_ID[id].price * cart[id]; }, 0);
+  }
+
+  function isDelivery() {
+    var checked = $('input[name="orderType"]:checked');
+    return !checked || checked.value === 'delivery';
+  }
+
+  function fee() {
+    var sub = subtotal();
+    if (!isDelivery() || sub === 0) return 0;
+    return sub >= FREE_OVER ? 0 : DELIVERY_FEE;
+  }
+
+  function total() { return subtotal() + fee(); }
+
+  /* ============================================================
+     Menu rendering
+     ============================================================ */
+  var menuGrid = $('#menuGrid');
+  var wazwanCounter = $('#wazwanCounter');
+  var activeFilter = 'all';
+
+  function cardHTML(item, dark) {
+    var media = item.img
+      ? '<img src="' + item.img + '" alt="' + item.name + '" loading="lazy" decoding="async" />'
+      : '<span class="dish-icon" aria-hidden="true">' + ICONS[item.icon || 'slice'] + '</span>';
+    return '' +
+      '<article class="dish' + (dark ? ' dish--dark' : '') + '" data-cat="' + item.cat + '" data-id="' + item.id + '">' +
+        '<div class="dish-media ' + (item.img ? 'has-img' : item.tone) + '">' +
+          media +
+          (item.badge ? '<span class="dish-badge">' + item.badge + '</span>' : '') +
+          '<span class="diet diet--' + item.diet + '" title="' + (item.diet === 'veg' ? 'Vegetarian' : 'Non-vegetarian') + '"><i></i></span>' +
+        '</div>' +
+        '<div class="dish-body">' +
+          '<h3>' + item.name + '</h3>' +
+          '<p>' + item.desc + '</p>' +
+          '<div class="dish-foot">' +
+            '<span class="price">' + rupees(item.price) + '</span>' +
+            '<span data-slot="' + item.id + '"></span>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderMenu() {
+    var list = MENU.filter(function (item) {
+      return activeFilter === 'all' || item.cat === activeFilter;
+    });
+    menuGrid.innerHTML = list.map(function (item) { return cardHTML(item, false); }).join('');
+    syncCards();
+  }
+
+  function renderWazwanCounter() {
+    var ids = ['rogan-josh', 'rista', 'gushtaba', 'tabak-maaz'];
+    wazwanCounter.innerHTML = ids.map(function (id) { return cardHTML(BY_ID[id], true); }).join('');
+    syncCards();
+  }
+
+  /* ============================================================
+     Card controls (add / stepper)
+     ============================================================ */
+  function syncCards() {
+    $$('[data-slot]').forEach(function (slot) {
+      var id = slot.getAttribute('data-slot');
+      var qty = cart[id] || 0;
+      if (qty > 0) {
+        slot.innerHTML = '<span class="stepper">' +
+          '<button type="button" data-dec="' + id + '" aria-label="Remove one ' + BY_ID[id].name + '">−</button>' +
+          '<span>' + qty + '</span>' +
+          '<button type="button" data-inc="' + id + '" aria-label="Add one ' + BY_ID[id].name + '">+</button>' +
+        '</span>';
+      } else {
+        slot.innerHTML = '<button type="button" class="add-btn" data-add="' + id + '">Add <span aria-hidden="true">+</span></button>';
+      }
+    });
+    updateBadges();
+  }
+
+  function add(id, silent) {
+    if (!BY_ID[id]) return;
+    cart[id] = Math.min((cart[id] || 0) + 1, 30);
+    saveCart();
+    syncCards();
+    renderCart();
+    if (!silent) toast(BY_ID[id].name + ' added');
+  }
+
+  function dec(id) {
+    if (!cart[id]) return;
+    cart[id] -= 1;
+    if (cart[id] <= 0) delete cart[id];
+    saveCart();
+    syncCards();
+    renderCart();
+  }
+
+  function remove(id) {
+    if (!cart[id]) return;
+    var name = BY_ID[id].name;
+    delete cart[id];
+    saveCart();
+    syncCards();
+    renderCart();
+    toast(name + ' removed');
+  }
+
+  /* ============================================================
+     Cart drawer rendering
+     ============================================================ */
+  var cartEl = $('#cart');
+  var scrim = $('#scrim');
+  var cartLines = $('#cartLines');
+  var cartEmpty = $('#cartEmpty');
+  var cartFoot = $('#orderForm');
+  var waOrder = $('#waOrder');
+  var lastFocus = null;
+
+  function renderCart() {
+    var ids = cartIds();
+    var count = cartCount();
+
+    $('#cartCount').textContent = count;
+    $('#cartCount').setAttribute('data-empty', count ? 'false' : 'true');
+    $('#cartCountPill').textContent = count;
+    $('#cartOpen').setAttribute('aria-label', count ? 'Open cart, ' + count + ' items' : 'Open cart');
+
+    // mobile bar
+    $('#mbCount').textContent = count + (count === 1 ? ' item' : ' items');
+    $('#mbTotal').textContent = rupees(total());
+    $('#mobileBar').classList.toggle('show', count > 0 && !cartEl.classList.contains('open'));
+
+    cartEmpty.classList.toggle('show', ids.length === 0);
+    cartFoot.classList.toggle('show', ids.length > 0);
+
+    cartLines.innerHTML = ids.map(function (id) {
+      var item = BY_ID[id];
+      var qty = cart[id];
+      var thumb = item.img
+        ? '<span class="cart-thumb"><img src="' + item.img + '" alt="" /></span>'
+        : '<span class="cart-thumb ' + item.tone + '">' + ICONS[item.icon || 'slice'] + '</span>';
+      return '<div class="cart-line">' +
+        thumb +
+        '<div>' +
+          '<h4>' + item.name + '</h4>' +
+          '<p class="unit">' + rupees(item.price) + ' each</p>' +
+          '<span class="stepper">' +
+            '<button type="button" data-dec="' + id + '" aria-label="Remove one ' + item.name + '">−</button>' +
+            '<span>' + qty + '</span>' +
+            '<button type="button" data-inc="' + id + '" aria-label="Add one ' + item.name + '">+</button>' +
+          '</span>' +
+        '</div>' +
+        '<div class="line-right">' +
+          '<div class="line-total">' + rupees(item.price * qty) + '</div>' +
+          '<button type="button" class="remove-link" data-remove="' + id + '">remove</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    // totals
+    var sub = subtotal();
+    var f = fee();
+    $('#tSub').textContent = rupees(sub);
+    $('#tFee').innerHTML = isDelivery()
+      ? (f === 0 ? '<span class="free-tag">FREE</span>' : rupees(f))
+      : '—';
+    $('#feeLabel').textContent = isDelivery() ? 'Delivery' : 'Pickup';
+    $('#tGrand').textContent = rupees(total());
+
+    // WhatsApp link
+    waOrder.href = buildWaUrl();
+
+    // sync form visibility of address
+    $('#fAddress').classList.toggle('hide', !isDelivery());
+  }
+
+  function buildMessage() {
+    var ids = cartIds();
+    var lines = ids.map(function (id, i) {
+      var item = BY_ID[id];
+      return (i + 1) + '. ' + item.name + ' × ' + cart[id] + ' — ' + rupees(item.price * cart[id]);
+    });
+    var type = isDelivery() ? 'Delivery' : 'Pickup';
+    var name = ($('#cName').value || '').trim();
+    var phone = ($('#cPhone').value || '').trim();
+    var address = ($('#cAddress').value || '').trim();
+    var note = ($('#cNote').value || '').trim();
+    var f = fee();
+
+    var out = [];
+    out.push('🍕 *NEW ORDER — Pizza Wazwan*');
+    out.push('— — — — — — — — — —');
+    out = out.concat(lines);
+    out.push('— — — — — — — — — —');
+    out.push('Subtotal: ' + rupees(subtotal()));
+    out.push('Delivery: ' + (isDelivery() ? (f === 0 ? 'FREE' : rupees(f)) : 'Pickup from outlet'));
+    out.push('*Total: ' + rupees(total()) + '*');
+    out.push('');
+    out.push('Order type: ' + type);
+    if (name) out.push('Name: ' + name);
+    if (phone) out.push('Phone: ' + phone);
+    if (isDelivery() && address) out.push('Address: ' + address);
+    if (note) out.push('Note: ' + note);
+    out.push('');
+    out.push('Please confirm my order. Shukriya! 🙏');
+    return out.join('\n');
+  }
+
+  function buildWaUrl() {
+    return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(buildMessage());
+  }
+
+  /* ============================================================
+     Drawer open / close
+     ============================================================ */
+  function openCart() {
+    lastFocus = document.activeElement;
+    cartEl.classList.add('open');
+    cartEl.setAttribute('aria-hidden', 'false');
+    scrim.classList.add('open');
+    document.body.classList.add('no-scroll');
+    $('#mobileBar').classList.remove('show');
+    renderCart();
+    setTimeout(function () {
+      try { cartEl.focus({ preventScroll: true }); } catch (err) { cartEl.focus(); }
+    }, 120);
+  }
+
+  function closeCart() {
+    cartEl.classList.remove('open');
+    cartEl.setAttribute('aria-hidden', 'true');
+    scrim.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+    renderCart();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  $('#cartOpen').addEventListener('click', openCart);
+  $('#cartClose').addEventListener('click', closeCart);
+  $('#scrim').addEventListener('click', closeCart);
+  $('#mbOpen').addEventListener('click', openCart);
+  $('#emptyBrowse').addEventListener('click', function () {
+    closeCart();
+    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!cartEl.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeCart(); return; }
+    if (e.key !== 'Tab') return;
+    // keep keyboard focus inside the drawer while it is open
+    var focusables = $$('a[href],button:not([disabled]),input,textarea,select', cartEl).filter(function (el) {
+      return el.offsetParent !== null;
+    });
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ============================================================
+     Order form
+     ============================================================ */
+  $$('input[name="orderType"]').forEach(function (radio) {
+    radio.addEventListener('change', renderCart);
+  });
+
+  ['cName', 'cPhone', 'cAddress', 'cNote'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      var wrap = el.closest('.field');
+      if (wrap) wrap.classList.remove('invalid');
+      $('#formError').classList.remove('show');
+      waOrder.href = buildWaUrl();
+    });
+  });
+
+  // restore saved customer details
+  try {
+    var info = JSON.parse(localStorage.getItem(STORE_INFO) || '{}');
+    ['cName', 'cPhone', 'cAddress'].forEach(function (id) {
+      if (info[id]) document.getElementById(id).value = info[id];
+    });
+  } catch (e) {}
+
+  function showError(msg, fieldId) {
+    var box = $('#formError');
+    box.textContent = '⚠ ' + msg;
+    box.classList.add('show');
+    if (fieldId) {
+      var field = document.getElementById(fieldId);
+      if (field) {
+        var wrap = field.closest('.field');
+        if (wrap) wrap.classList.add('invalid');
+        field.focus();
+      }
+    }
+  }
+
+  function validateOrder() {
+    if (!cartCount()) {
+      showError('Your cart is empty — add something first.');
+      return false;
+    }
+
+    var name = ($('#cName').value || '').trim();
+    var phone = ($('#cPhone').value || '').replace(/[^0-9]/g, '');
+    var address = ($('#cAddress').value || '').trim();
+
+    if (name.length < 2) {
+      showError('Please tell us your name.', 'cName');
+      return false;
+    }
+    if (phone.length < 10) {
+      showError('Please add a valid 10-digit phone number.', 'cPhone');
+      return false;
+    }
+    if (isDelivery() && address.length < 8) {
+      showError('Please add your delivery address.', 'cAddress');
+      return false;
+    }
+
+    // remember details for next time
+    try {
+      localStorage.setItem(STORE_INFO, JSON.stringify({
+        cName: name,
+        cPhone: ($('#cPhone').value || '').trim(),
+        cAddress: address
+      }));
+    } catch (err) {}
+
+    $('#formError').classList.remove('show');
+    return true;
+  }
+
+  waOrder.addEventListener('click', function (e) {
+    if (!validateOrder()) {
+      e.preventDefault();
+      return;
+    }
+    waOrder.href = buildWaUrl();
+  });
+
+  // Enter inside the form should place the order, not reload the page
+  $('#orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    waOrder.click();
+  });
+
+  // Keep the link fresh if the message preview changes
+  waOrder.addEventListener('mouseenter', function () {
+    if (cartCount()) waOrder.href = buildWaUrl();
+  });
+
+  /* If a photo fails to load, fall back to the line-art tile */
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    var card = img.closest('.dish');
+    if (!card) return;
+    var item = BY_ID[card.getAttribute('data-id')];
+    if (!item) return;
+    var media = card.querySelector('.dish-media');
+    if (!media) return;
+    img.remove();
+    var span = document.createElement('span');
+    span.className = 'dish-icon';
+    span.setAttribute('aria-hidden', 'true');
+    span.innerHTML = ICONS[item.icon || 'slice'];
+    media.appendChild(span);
+  }, true);
+
+  /* ============================================================
+     Global click delegation for cart controls
+     ============================================================ */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-add],[data-inc],[data-dec],[data-remove]') : null;
+    if (!t) return;
+    var addId = t.getAttribute('data-add');
+    var incId = t.getAttribute('data-inc');
+    var decId = t.getAttribute('data-dec');
+    var remId = t.getAttribute('data-remove');
+    if (addId) add(addId);
+    else if (incId) add(incId, true);
+    else if (decId) dec(decId);
+    else if (remId) remove(remId);
+  });
+
+  /* ============================================================
+     Filters
+     ============================================================ */
+  $$('.filter').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $$('.filter').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      activeFilter = btn.getAttribute('data-filter');
+      renderMenu();
+      var first = menuGrid.querySelector('.dish');
+      if (first) first.style.animation = 'lineIn .35s var(--ease)';
+    });
+  });
+
+  /* ============================================================
+     Badges
+     ============================================================ */
+  function updateBadges() {
+    var count = cartCount();
+    var cartCountEl = $('#cartCount');
+    cartCountEl.textContent = count;
+    cartCountEl.setAttribute('data-empty', count ? 'false' : 'true');
+    $('#cartCountPill').textContent = count;
+    $('#mbCount').textContent = count + (count === 1 ? ' item' : ' items');
+    $('#mbTotal').textContent = rupees(total());
+  }
+
+  /* ============================================================
+     Toast
+     ============================================================ */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    $('#toastMsg').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2100);
+  }
+
+  /* ============================================================
+     Header nav, open status, year, reveal
+     ============================================================ */
+  var head = $('#siteHead');
+  var burger = $('#burger');
+  burger.addEventListener('click', function () {
+    var open = head.classList.toggle('nav-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  $$('.mobile-nav a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      head.classList.remove('nav-open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Open / closed badge (11:00 – 23:00 local)
+  (function () {
+    var now = new Date();
+    var open = now.getHours() >= 11 && now.getHours() < 23;
+    var dot = $('#openDot');
+    var text = $('#openText');
+    if (open) {
+      text.textContent = 'Open now · until 11:00 PM';
+    } else {
+      dot.classList.add('closed');
+      text.textContent = 'Closed now · opens 11:00 AM';
+    }
+  })();
+
+  $('#year').textContent = new Date().getFullYear();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    $$('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    $$('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ============================================================
+     Boot
+     ============================================================ */
+  renderMenu();
+  renderWazwanCounter();
+  renderCart();
+})();
+</script>
+<noscript>
+  <div style="padding:1rem;text-align:center;background:#15100c;color:#f8f1e5">
+    The cart needs JavaScript. You can still call or WhatsApp us on +91 97979 49420.
+  </div>
+</noscript>
+</body>
+</html>
