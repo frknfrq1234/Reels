@@ -510,7 +510,9 @@
           <div id="pubSetup">
             <label class="lb" for="ghToken" style="color:rgba(248,241,229,.75);margin-top:.9rem">GitHub access token</label>
             <input class="field" id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false" />
-            <p class="pnote">Create a <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">fine-grained token</a> for the <b>Reels</b> repository with <b>Contents: read and write</b>. Paste it here once — it stays in this browser and you can revoke it on GitHub any time.</p>
+            <p class="pnote">Easiest: a <a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=Khan+Restaurant+admin" target="_blank" rel="noopener">classic token</a> with the <b>repo</b> box ticked.<br />
+            Fine-grained instead? On GitHub pick <b>Only select repositories → Reels</b>, then under <b>Repository permissions</b> (not Account permissions) set <b>Contents</b> to <b>Read and write</b>.<br />
+            Paste the code here once — it stays in this browser and you can revoke it on GitHub any time.</p>
             <div class="actions"><button class="btn btn--primary" id="saveToken">Connect GitHub</button></div>
           </div>
 
