@@ -306,6 +306,15 @@
     font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
     padding:.34rem .55rem;border-radius:6px;backdrop-filter:blur(6px);
   }
+  .dish.is-soldout .dish-media{filter:saturate(.5)}
+  .dish.is-soldout .dish-media img{opacity:.72}
+  .soldout-flag{
+    position:absolute;right:.7rem;bottom:.7rem;z-index:2;
+    background:rgba(21,16,12,.88);color:#fff;font-size:.6rem;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;padding:.3rem .5rem;border-radius:5px;
+  }
+  .soldout-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--chilli)}
+
   .diet{
     position:absolute;top:.7rem;left:.7rem;z-index:2;
     width:20px;height:20px;border-radius:5px;background:#fff;
@@ -996,6 +1005,7 @@
         <a href="#visit">Visit us</a>
         <a href="tel:+919797949420">+91 97979 49420</a>
         <a href="https://wa.me/919797949420" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="admin.html">Admin</a>
       </nav>
     </div>
     <div class="foot-bottom">
@@ -1095,6 +1105,8 @@
   var PHONE_LABEL = '+91 97979 49420';
   var DELIVERY_FEE = 40;
   var FREE_OVER = 499;
+  var OPEN_FROM = 11;
+  var OPEN_TO = 23;
   var STORE_CART = 'pwz_cart_v1';
   var STORE_INFO = 'pwz_info_v1';
 
@@ -1236,9 +1248,10 @@
       ? '<img src="' + item.img + '" alt="' + item.name + '" loading="lazy" decoding="async" />'
       : '<span class="dish-icon" aria-hidden="true">' + ICONS[item.icon || 'slice'] + '</span>';
     return '' +
-      '<article class="dish' + (dark ? ' dish--dark' : '') + '" data-cat="' + item.cat + '" data-id="' + item.id + '">' +
+      '<article class="dish' + (dark ? ' dish--dark' : '') + (item.soldOut ? ' is-soldout' : '') + '" data-cat="' + item.cat + '" data-id="' + item.id + '">' +
         '<div class="dish-media ' + (item.img ? 'has-img' : item.tone) + '">' +
           media +
+          (item.soldOut ? '<span class="soldout-flag">Sold out</span>' : '') +
           (item.badge ? '<span class="dish-badge">' + item.badge + '</span>' : '') +
           '<span class="diet diet--' + item.diet + '" title="' + (item.diet === 'veg' ? 'Vegetarian' : 'Non-vegetarian') + '"><i></i></span>' +
         '</div>' +
@@ -1262,7 +1275,7 @@
   }
 
   function renderWazwanCounter() {
-    var ids = ['rogan-josh', 'rista', 'gushtaba', 'tabak-maaz'];
+    var ids = ['rogan-josh', 'rista', 'gushtaba', 'tabak-maaz'].filter(function (id) { return !!BY_ID[id]; });
     wazwanCounter.innerHTML = ids.map(function (id) { return cardHTML(BY_ID[id], true); }).join('');
     syncCards();
   }
@@ -1274,6 +1287,10 @@
     $$('[data-slot]').forEach(function (slot) {
       var id = slot.getAttribute('data-slot');
       var qty = cart[id] || 0;
+      if (BY_ID[id].soldOut) {
+        slot.innerHTML = '<span class="soldout-label">Sold out</span>';
+        return;
+      }
       if (qty > 0) {
         slot.innerHTML = '<span class="stepper">' +
           '<button type="button" data-dec="' + id + '" aria-label="Remove one ' + BY_ID[id].name + '">−</button>' +
@@ -1288,7 +1305,7 @@
   }
 
   function add(id, silent) {
-    if (!BY_ID[id]) return;
+    if (!BY_ID[id] || BY_ID[id].soldOut) return;
     cart[id] = Math.min((cart[id] || 0) + 1, 30);
     saveCart();
     syncCards();
@@ -1654,17 +1671,19 @@
     });
   });
 
-  // Open / closed badge (11:00 – 23:00 local)
+  // Open / closed badge (hours can be changed in admin.html → Settings)
+  function hourLabel(h) {
+    return (h % 12 || 12) + ':00 ' + (h < 12 ? 'AM' : 'PM');
+  }
   (function () {
-    var now = new Date();
-    var open = now.getHours() >= 11 && now.getHours() < 23;
+    var h = new Date().getHours();
     var dot = $('#openDot');
     var text = $('#openText');
-    if (open) {
-      text.textContent = 'Open now · until 11:00 PM';
+    if (h >= OPEN_FROM && h < OPEN_TO) {
+      text.textContent = 'Open now · until ' + hourLabel(OPEN_TO);
     } else {
       dot.classList.add('closed');
-      text.textContent = 'Closed now · opens 11:00 AM';
+      text.textContent = 'Closed now · opens ' + hourLabel(OPEN_FROM);
     }
   })();
 
@@ -1685,11 +1704,119 @@
   }
 
   /* ============================================================
+     Live data — menu.json (published) or admin edits in this browser
+     ============================================================ */
+  function walkText(node, fn) {
+    if (node.nodeType === 3) {
+      var next = fn(node.nodeValue);
+      if (next !== node.nodeValue) node.nodeValue = next;
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    var tag = node.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return;
+    for (var i = 0; i < node.childNodes.length; i++) walkText(node.childNodes[i], fn);
+  }
+
+  function prettyNational(digits) {
+    var d = String(digits).replace(/[^0-9]/g, '');
+    if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+    return d.length === 10 ? d.slice(0, 5) + ' ' + d.slice(5) : d;
+  }
+
+  function setMenuItems(items) {
+    var clean = [];
+    items.forEach(function (it) {
+      if (!it || !it.id || !it.name) return;
+      var price = parseInt(it.price, 10);
+      clean.push({
+        id: String(it.id),
+        name: String(it.name),
+        desc: it.desc ? String(it.desc) : '',
+        price: isNaN(price) ? 0 : price,
+        cat: ['pizza', 'wazwan', 'sides'].indexOf(it.cat) > -1 ? it.cat : 'sides',
+        diet: it.diet === 'nonveg' ? 'nonveg' : 'veg',
+        img: it.img ? String(it.img) : '',
+        badge: it.badge ? String(it.badge) : '',
+        icon: it.icon || 'slice',
+        tone: it.tone || 'tone-a',
+        soldOut: !!it.soldOut
+      });
+    });
+    if (!clean.length) return;
+    MENU.length = 0;
+    clean.forEach(function (it) { MENU.push(it); });
+    BY_ID = {};
+    MENU.forEach(function (it) { BY_ID[it.id] = it; });
+  }
+
+  function applySettings(s) {
+    if (!s) return;
+    if (s.phone) PHONE = String(s.phone).replace(/[^0-9]/g, '');
+    if (typeof s.deliveryFee === 'number') DELIVERY_FEE = s.deliveryFee;
+    if (typeof s.freeOver === 'number') FREE_OVER = s.freeOver;
+    if (typeof s.openFrom === 'number') OPEN_FROM = s.openFrom;
+    if (typeof s.openTo === 'number') OPEN_TO = s.openTo;
+
+    $$('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      var next = href
+        .replace(/wa\.me\/919797949420/g, 'wa.me/' + PHONE)
+        .replace(/tel:\+919797949420/g, 'tel:+' + PHONE);
+      if (next !== href) a.setAttribute('href', next);
+    });
+
+    var national = prettyNational(PHONE);
+    var hoursOld = '11:00 AM – 11:00 PM';
+    var hoursNew = hourLabel(OPEN_FROM) + ' – ' + hourLabel(OPEN_TO);
+    $$('[aria-label]').forEach(function (el) {
+      var v = el.getAttribute('aria-label');
+      if (v && v.indexOf('97979 49420') > -1) el.setAttribute('aria-label', v.split('97979 49420').join(national));
+    });
+    walkText(document.body, function (t) {
+      var out = t;
+      if (national !== '97979 49420' && out.indexOf('97979 49420') > -1) out = out.split('97979 49420').join(national);
+      if (FREE_OVER !== 499 && out.indexOf('₹499') > -1) out = out.split('₹499').join('₹' + FREE_OVER);
+      if (out.indexOf(hoursOld) > -1) out = out.split(hoursOld).join(hoursNew);
+      return out;
+    });
+  }
+
+  function applySiteData(json) {
+    if (!json) return;
+    if (Array.isArray(json.items) && json.items.length) setMenuItems(json.items);
+    applySettings(json.settings);
+    Object.keys(cart).forEach(function (id) {
+      if (!BY_ID[id] || BY_ID[id].soldOut) delete cart[id];
+    });
+    saveCart();
+  }
+
+  function loadSiteData() {
+    return new Promise(function (resolve) {
+      var local = null;
+      try { local = JSON.parse(localStorage.getItem('pwz_site_data') || 'null'); } catch (e) {}
+      if (local && Array.isArray(local.items) && local.items.length) {
+        applySiteData(local);
+        resolve();
+        return;
+      }
+      fetch('menu.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (json) { if (json) applySiteData(json); })
+        .catch(function () {})
+        .then(resolve);
+    });
+  }
+
+  /* ============================================================
      Boot
      ============================================================ */
-  renderMenu();
-  renderWazwanCounter();
-  renderCart();
+  loadSiteData().then(function () {
+    renderMenu();
+    renderWazwanCounter();
+    renderCart();
+  });
 })();
 </script>
 <noscript>
