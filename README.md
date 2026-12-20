@@ -53,14 +53,22 @@ Open **https://frknfrq1234.github.io/Reels/pizza/admin.html** (there is also a s
 | **Menu & prices** | Edit a dish name, description or price, flip **Sold out** (the public site then hides the Add button), add a new dish, delete, reset to the original menu |
 | **Settings** | WhatsApp number, opening/closing time, delivery fee, free-delivery threshold, passcode, backup export/import |
 
-**How far the changes reach.** The panel is a static page, so there is no server:
-saved edits live in this browser's `localStorage` and instantly change how the site
-looks *on this device*. To change it for every visitor, press **Save changes** in
-*Menu* → **Download menu.json**, then upload that file to
-`https://github.com/frknfrq1234/Reels/upload/main/pizza` (overwrite the old one).
-GitHub Pages rebuilds in about a minute and the whole site picks up the new menu,
-prices, sold-out items, phone number and hours. Orders are likewise local to the
-browser — customer orders arrive in your WhatsApp inbox, which is the real record.
+**Publishing.** A saved change shows instantly in the browser you edited from. To
+put it in front of every customer, connect the panel to GitHub once: *Settings →
+Publish to every customer* → paste a **fine-grained token** for the `Reels`
+repository with **Contents: read and write** (create one at
+`github.com/settings/tokens?type=beta`). After that, **every save publishes
+`menu.json` straight to the repo** and GitHub Pages serves it to everyone in about
+a minute — phone number, hours, prices and sold-out dishes included. There is a
+**Publish automatically after every save** switch and a manual **Publish to live
+site** button; **Disconnect** forgets the token. The token lives only in that
+browser, so use the same browser for editing (or connect again elsewhere), and
+revoke it on GitHub if a device is lost. Publishing by hand — download `menu.json`
+and upload it to `github.com/frknfrq1234/Reels/upload/main/pizza` — still works
+without a token.
+
+Orders are different: they are local to the browser, and customer orders arrive in
+your WhatsApp inbox, which is the real record.
 
 Ten sample orders are pre-loaded so the dashboard is not empty; remove them with
 **Clear sample data** on the dashboard.
