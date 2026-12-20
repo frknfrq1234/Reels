@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Admin — Pizza Wazwan</title>
+<title>Admin — Pizza in the Restaurant</title>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2315100c'/%3E%3Cpath d='M32 9l3 10 8-6-1 10 10-2-6 8 10 3-10 4 6 8-10-2 1 10-8-6-3 10-3-10-8 6 1-10-10 2 6-8-10-4 10-3-6-8 10 2-1-10 8 6z' fill='%23efa93d'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2315100c'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -292,7 +292,7 @@
     <div class="login-logo" aria-hidden="true">
       <svg viewBox="0 0 64 64"><path d="M32 7l3.2 10.4 8.6-6.2-1.4 10.7 10.6-2.1-6.1 8.5 10.4 3.3-10.4 3.3 6.1 8.5-10.6-2.1 1.4 10.7-8.6-6.2L32 57l-3.2-10.4-8.6 6.2 1.4-10.7-10.6 2.1 6.1-8.5L7 32l10.4-3.3-6.1-8.5 10.6 2.1-1.4-10.7 8.6 6.2z"/><circle cx="32" cy="32" r="5.4" fill="#15100c"/></svg>
     </div>
-    <h1>Pizza Wazwan <span class="tag">ADMIN</span></h1>
+    <h1>Pizza in the Restaurant <span class="tag">ADMIN</span></h1>
     <p class="sub">Sign in to manage orders, the menu and the website</p>
     <label class="lb" for="passInput" style="text-align:left">Passcode</label>
     <input class="field" id="passInput" type="password" placeholder="Enter passcode" autocomplete="current-password" />
@@ -310,7 +310,7 @@
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 64 64"><path d="M32 7l3.2 10.4 8.6-6.2-1.4 10.7 10.6-2.1-6.1 8.5 10.4 3.3-10.4 3.3 6.1 8.5-10.6-2.1 1.4 10.7-8.6-6.2L32 57l-3.2-10.4-8.6 6.2 1.4-10.7-10.6 2.1 6.1-8.5L7 32l10.4-3.3-6.1-8.5 10.6 2.1-1.4-10.7 8.6 6.2z"/></svg>
       </span>
-      <span><b>Pizza Wazwan</b><small>Restaurant admin</small></span>
+      <span><b>Pizza in the Restaurant</b><small>Restaurant admin</small></span>
     </div>
 
     <nav aria-label="Sections">
@@ -556,7 +556,7 @@
     </div>
     <div class="modal-body">
       <p class="hint">Copy the order message your customer sent and paste it below. We read the dishes, quantities, total, name and phone.</p>
-      <textarea class="field" id="importText" style="margin-top:.7rem;min-height:160px" placeholder="🍕 NEW ORDER — Pizza Wazwan&#10;1. Corn &amp; Mushroom Pizza × 1 — ₹279&#10;…"></textarea>
+      <textarea class="field" id="importText" style="margin-top:.7rem;min-height:160px" placeholder="🍕 NEW ORDER — Pizza in the Restaurant&#10;1. Corn &amp; Mushroom Pizza × 1 — ₹279&#10;…"></textarea>
       <div class="err" id="importErr"></div>
     </div>
     <div class="modal-foot">
@@ -950,7 +950,7 @@
     if (t.hasAttribute('data-wa-for')) {
       var o = state.orders.filter(function (x) { return x.id === t.getAttribute('data-wa-for'); })[0];
       if (!o) return;
-      var msg = 'Hi ' + (o.name || 'there') + '! This is Pizza Wazwan. Your order ' + o.id + ' is ' +
+      var msg = 'Hi ' + (o.name || 'there') + '! This is Pizza in the Restaurant. Your order ' + o.id + ' is ' +
         (o.status === 'done' ? 'ready' : 'confirmed') + ' — ' + rupees(o.total) + '. Thank you! 🙏';
       window.open('https://wa.me/' + waNumber(o.phone) + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     }
@@ -1112,7 +1112,7 @@
     renderOrders();
     toast('Order ' + order.id + ' saved');
     if (openWa) {
-      var msg = 'Hi ' + order.name + '! This is Pizza Wazwan. We have your order ' + order.id + ' — ' +
+      var msg = 'Hi ' + order.name + '! This is Pizza in the Restaurant. We have your order ' + order.id + ' — ' +
         rupees(order.total) + '. ' + (order.type === 'pickup' ? 'It will be ready for pickup soon.' : 'We are sending it to your address.') + ' Thank you!';
       window.open('https://wa.me/' + waNumber(order.phone) + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     }
